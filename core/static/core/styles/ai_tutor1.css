@@ -1,0 +1,430 @@
+/* ==========================================================================
+   1. Core Variables & Theme Tokens
+   ========================================================================== */
+:root {
+  --clay-bg: #F9F8F6;
+  --clay-bg-alt: #F0EDE6;
+  --clay-surface: #FFFFFF;
+  --clay-primary: #889063;
+  --clay-primary-dark: #6E744F;
+  --clay-primary-soft: #F1F3EC;
+  --clay-secondary: #CFBB99;
+  --clay-secondary-dark: #B59D77;
+  --ink: #2B2D26;
+  --ink-muted: #606355;
+  --ink-soft: #8A8E7D;
+  --shadow-dark: rgba(43, 45, 38, 0.06);
+  --shadow-dark-strong: rgba(43, 45, 38, 0.12);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --font-display: 'Fredoka', 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --transition-fast: 0.15s ease;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --clay-bg: #1B1D18;
+  --clay-bg-alt: #242720;
+  --clay-surface: #2C3028;
+  --clay-primary: #889063;
+  --clay-primary-dark: #A1A87E;
+  --clay-primary-soft: #383D31;
+  --clay-secondary: #CFBB99;
+  --clay-secondary-dark: #E2D3B8;
+  --ink: #F4F5F0;
+  --ink-muted: #B5B8A8;
+  --ink-soft: #8A8E7D;
+  --shadow-dark: rgba(0, 0, 0, 0.2);
+  --shadow-dark-strong: rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   2. Base Elements & Resets
+   ========================================================================== */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--clay-bg);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+p, span { color: var(--ink-muted); }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ==========================================================================
+   3. Global Components & Buttons
+   ========================================================================== */
+.clay-raised {
+  background: var(--clay-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--clay-bg-alt);
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+.btn-primary {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  background: var(--clay-primary);
+  color: #fff;
+  transition: background var(--transition-fast);
+}
+.btn-primary:hover { background: var(--clay-primary-dark); }
+.btn-sm { padding: 8px 14px; font-size: 0.8rem; }
+.btn-flex-gap { display: flex; align-items: center; gap: 8px; }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clay-primary);
+  background: var(--clay-primary-soft);
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 10px;
+}
+
+.badge-pill {
+  background: var(--clay-primary-soft);
+  color: var(--clay-primary-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.welcome-panel {
+  padding: 36px 40px;
+  margin-bottom: 30px;
+}
+
+.welcome-text h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  margin-bottom: 6px;
+}
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboard-content {
+  padding: 40px;
+  flex: 1;
+}
+
+/* ==========================================================================
+   4. Form Inputs & Custom Selects (Lucide Icon Supported)
+   ========================================================================== */
+.form-group-spaced { margin-bottom: 18px; }
+.form-group-spaced-lg { margin-bottom: 24px; }
+
+.field-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+}
+
+.select-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Styles SVG icons rendered by Lucide */
+.select-input-wrapper .input-icon,
+.select-input-wrapper [data-lucide].input-icon {
+  position: absolute;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  color: var(--clay-primary-dark);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.select-input-wrapper .dropdown-arrow,
+.select-input-wrapper [data-lucide].dropdown-arrow {
+  position: absolute;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-soft);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.custom-clay-select {
+  width: 100%;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: var(--clay-surface);
+  border: 1px solid var(--clay-bg-alt);
+  border-radius: var(--radius-sm);
+  padding: 10px 36px 10px 38px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.custom-clay-select::-ms-expand {
+  display: none;
+}
+
+.custom-clay-select:focus {
+  border-color: var(--clay-primary);
+  box-shadow: 0 0 0 3px var(--clay-primary-soft);
+}
+
+/* ==========================================================================
+   5. AI Tutor Workspace & Results
+   ========================================================================== */
+.ai-workspace {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+}
+
+.left-control-panel {
+  padding: 24px;
+  height: fit-content;
+}
+
+.panel-title {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.btn-generate-ai {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ai-output-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ai-card-section {
+  background: var(--clay-surface);
+  border: 1px solid var(--clay-bg-alt);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+.ai-card-section:last-child {
+  margin-bottom: 0;
+}
+
+.ai-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--clay-bg-alt);
+}
+
+.ai-card-header-title {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.ai-card-header-title svg {
+  color: var(--clay-primary);
+}
+
+.ai-summary-text {
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.detected-chapters-box {
+  background: var(--clay-bg);
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--clay-bg-alt);
+}
+
+.detected-chapters-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink-muted);
+}
+
+.detected-chapters-list {
+  font-size: 0.85rem;
+  padding-left: 16px;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.concept-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.concept-tag {
+  background: var(--clay-primary-soft);
+  color: var(--clay-primary-dark);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.objective-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.objective-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.objective-icon {
+  color: var(--clay-primary);
+  width: 18px;
+  height: 18px;
+}
+
+.action-row-end {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.empty-ai-state-padded {
+  padding: 40px;
+  text-align: center;
+}
+
+.empty-ai-icon {
+  width: 54px;
+  height: 54px;
+  color: var(--clay-primary);
+  margin-bottom: 12px;
+}
+
+.empty-ai-title {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.empty-ai-desc {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   6. Skeleton Loader Animation
+   ========================================================================== */
+.skeleton-card {
+  background: var(--clay-surface);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-bar {
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--clay-bg-alt) 25%, var(--clay-surface) 50%, var(--clay-bg-alt) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-bar.title { height: 22px; width: 45%; }
+.skeleton-bar.full { width: 100%; }
+.skeleton-bar.medium { width: 70%; }
+.skeleton-bar.short { width: 35%; }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ==========================================================================
+   7. Responsive Rules
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ai-workspace { 
+    grid-template-columns: 1fr; 
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-content { 
+    padding: 20px; 
+  }
+}

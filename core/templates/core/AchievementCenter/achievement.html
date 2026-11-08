@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements & Gamification | LearnHubWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/achievements.css' %}">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <section class="welcome-panel clay-raised" style="margin-bottom: 24px;">
+                    <div class="welcome-text">
+                        <span class="eyebrow">Gamification Hub</span>
+                        <h2>Achievements & Rewards Center 🏆</h2>
+                        <p>Complete daily challenges, maintain your study streak, unlock badges, and collect rewards!</p>
+                    </div>
+                </section>
+
+                <!-- XP and Level Overview Bar -->
+                <div class="clay-raised level-progress-banner" style="margin-bottom: 24px; padding: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; gap: 14px;">
+                            <div class="level-icon-badge"><i class="fa-solid fa-bolt"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.2rem;">Level {{ user_level }} Scholar</h3>
+                                <span style="font-size: 0.82rem; color: var(--ink-muted);">{{ current_xp }} / {{ next_level_xp }} XP to Level {{ user_level|add:1 }}</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary" id="claimRewardBtn" {% if not reward_ready %}disabled style="opacity: 0.6; cursor: not-allowed;"{% endif %}>
+                            <i class="fa-solid fa-gift"></i> {% if reward_ready %}Claim Reward!{% else %}Claimed{% endif %}
+                        </button>
+                    </div>
+                    <div class="progress-bar-container" style="height: 12px; margin-bottom: 0;">
+                        <div class="progress-bar-fill" style="width: {{ xp_percentage }}%;"></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-col-left">
+                        <!-- Daily & Weekly Challenges -->
+                        <div class="clay-raised widget-box">
+                            <div class="box-header">
+                                <h3><i class="fa-solid fa-bullseye" style="color: var(--clay-primary);"></i> Active Challenges</h3>
+                                <span class="badge-pill" style="background: var(--clay-primary-soft); color: var(--clay-primary-dark); font-size: 0.75rem; padding: 2px 10px; border-radius: var(--radius-pill);">Resets in 6h</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 14px;">
+                                <div class="challenge-card">
+                                    <div class="challenge-icon"><i class="fa-solid fa-book-open"></i></div>
+                                    <div class="challenge-info" style="flex: 1;">
+                                        <h4>Daily Study Sprint</h4>
+                                        <p>Complete at least 3 modules or quizzes today.</p>
+                                        <div class="progress-bar-container" style="height: 6px; margin: 8px 0 4px 0;"><div class="progress-bar-fill" style="width: 75%;"></div></div>
+                                        <span style="font-size: 0.75rem; color: var(--ink-muted);">3 / 4 completed</span>
+                                    </div>
+                                    <span class="reward-tag">+150 XP</span>
+                                </div>
+
+                                <div class="challenge-card">
+                                    <div class="challenge-icon secondary"><i class="fa-solid fa-calendar-week"></i></div>
+                                    <div class="challenge-info" style="flex: 1;">
+                                        <h4>Weekly Masterclass</h4>
+                                        <p>Review flashcards for 5 consecutive days.</p>
+                                        <div class="progress-bar-container" style="height: 6px; margin: 8px 0 4px 0;"><div class="progress-bar-fill" style="width: 60%;"></div></div>
+                                        <span style="font-size: 0.75rem; color: var(--ink-muted);">3 / 5 days</span>
+                                    </div>
+                                    <span class="reward-tag">+500 XP</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Achievement Badges Showcase -->
+                        <div class="clay-raised widget-box">
+                            <div class="box-header">
+                                <h3><i class="fa-solid fa-medal" style="color: var(--clay-primary);"></i> Achievement Badges</h3>
+                                <span style="font-size: 0.85rem; font-weight: 600; color: var(--clay-primary-dark);">12 / 20 Unlocked</span>
+                            </div>
+                            <div class="badges-grid">
+                                <div class="badge-item unlocked">
+                                    <div class="badge-circle"><i class="fa-solid fa-fire"></i></div>
+                                    <h4>Streak Master</h4>
+                                    <p>5 Day Streak</p>
+                                </div>
+                                <div class="badge-item unlocked">
+                                    <div class="badge-circle"><i class="fa-solid fa-brain"></i></div>
+                                    <h4>Quiz Wiz</h4>
+                                    <p>Scored 90%+ on 5 quizzes</p>
+                                </div>
+                                <div class="badge-item unlocked">
+                                    <div class="badge-circle"><i class="fa-solid fa-upload"></i></div>
+                                    <h4>Note Taker</h4>
+                                    <p>Uploaded 10 PDFs</p>
+                                </div>
+                                <div class="badge-item locked">
+                                    <div class="badge-circle"><i class="fa-solid fa-lock"></i></div>
+                                    <h4>Night Owl</h4>
+                                    <p>Study past midnight</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-col-right">
+                        <!-- Streak & Milestones Widget -->
+                        <div class="clay-raised widget-box">
+                            <div class="box-header">
+                                <h3><i class="fa-solid fa-fire" style="color: #e55353;"></i> Study Streak</h3>
+                                <span class="score-green" style="font-size: 1.1rem;">{{ study_streak }} Days</span>
+                            </div>
+                            <p style="font-size: 0.85rem; margin-bottom: 14px;">Keep your flame alive by logging in and studying every day!</p>
+                            <div class="streak-days-row">
+                                <div class="streak-day active"><span>M</span><i class="fa-solid fa-check"></i></div>
+                                <div class="streak-day active"><span>T</span><i class="fa-solid fa-check"></i></div>
+                                <div class="streak-day active"><span>W</span><i class="fa-solid fa-check"></i></div>
+                                <div class="streak-day active"><span>T</span><i class="fa-solid fa-check"></i></div>
+                                <div class="streak-day active"><span>F</span><i class="fa-solid fa-check"></i></div>
+                                <div class="streak-day"><span>S</span><i class="fa-solid fa-fire"></i></div>
+                                <div class="streak-day"><span>S</span><i class="fa-solid fa-fire"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Milestones & Stats -->
+                        <div class="clay-raised widget-box">
+                            <div class="box-header">
+                                <h3><i class="fa-solid fa-flag-checkered" style="color: var(--clay-primary);"></i> Milestones</h3>
+                            </div>
+                            <ul class="simple-list">
+                                <li><span>Level 5 Milestone</span> <span class="tag">80% Progress</span></li>
+                                <li><span>50 Modules Completed</span> <span class="tag">12 Left</span></li>
+                                <li><span>100% Quiz Accuracy Club</span> <strong class="score-green">Unlocked</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <!-- Reward Modal / Toast Container -->
+    <div id="rewardModal" class="reward-modal-overlay" style="display: none;">
+        <div class="clay-raised reward-modal-content">
+            <i class="fa-solid fa-gift fa-3x" style="color: var(--clay-primary); margin-bottom: 12px;"></i>
+            <h3>Reward Claimed Successfully!</h3>
+            <p>You received <strong style="color: var(--clay-primary-dark);">+250 Bonus XP</strong> and a Mystery Loot Box!</p>
+            <button class="btn-primary" id="closeModalBtn" style="margin-top: 16px; width: 100%;">Awesome!</button>
+        </div>
+    </div>
+
+    <script src="{% static 'core/js/achievements.js' %}"></script>
+</body>
+</html>

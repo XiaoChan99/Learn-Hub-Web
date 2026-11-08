@@ -1,0 +1,322 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHubWeb | AI-Powered Learning Platform</title>
+
+    <link rel="stylesheet" href="{% static 'core/styles/_landingPage.css' %}?102">
+    <script defer src="{% static 'core/script/_landingPage.js' %}"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="logo">
+        <i data-lucide="graduation-cap" class="icon-lg"></i>
+        <span>LearnHubWeb</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#leaderboard">Leaderboard</a></li>
+        <li><a href="#workflow">How it Works</a></li>
+        <li><a href="#feedbacks">Feedbacks</a></li>
+        <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <div class="buttons">
+        <button class="theme-toggle" aria-label="Toggle dark mode">
+            <i data-lucide="moon"></i>
+        </button>
+        <a href="{% url 'LoginPage' %}" class="btn-outline">Login</a>
+    </div>
+
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+    <div class="hero-left">
+        <span class="badge">
+            <i data-lucide="sparkles"></i> AI Powered Learning Platform
+        </span>
+        <h1>Study Smarter. Learn Faster. Achieve More.</h1>
+        <p>
+            Upload lecture notes, PDFs, DOCX, or TXT files. Let LearnHubWeb summarize lessons,
+            generate quizzes, create flashcards, and guide your learning.
+        </p>
+        <div class="hero-buttons">
+            <a href="{% url 'RegistrationPage' %}" class="btn-primary">
+                Get Started Free <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#features" class="btn-outline">Learn More</a>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="hero-card card-colorful accent-green">
+            <div class="card-icon"><i data-lucide="file-up" class="icon-xl"></i></div>
+            <div>
+                <h3>Upload Notes</h3>
+                <p>PDF, DOCX, PPTX & TXT</p>
+            </div>
+        </div>
+
+        <div class="hero-card card-colorful accent-tan">
+            <div class="card-icon"><i data-lucide="brain-circuit" class="icon-xl"></i></div>
+            <div>
+                <h3>AI Summarizer</h3>
+                <p>Instant Key Concepts</p>
+            </div>
+        </div>
+
+        <div class="hero-card card-colorful accent-yellow">
+            <div class="card-icon"><i data-lucide="help-circle" class="icon-xl"></i></div>
+            <div>
+                <h3>Quiz Generator</h3>
+                <p>Auto-Generated Practice</p>
+            </div>
+        </div>
+
+        <div class="hero-card card-colorful accent-warm">
+            <div class="card-icon"><i data-lucide="trophy" class="icon-xl"></i></div>
+            <div>
+                <h3>Rank & Badges</h3>
+                <p>Earn XP & Compete</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features" id="features">
+    <div class="section-title">
+        <span class="eyebrow"><i data-lucide="zap"></i> Features</span>
+        <h2>Everything You Need To Study</h2>
+        <p>LearnHubWeb combines AI analysis, smart quizzes, progress tracking, and gamified study tools.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card accent-bg-green">
+            <div class="feature-icon"><i data-lucide="upload-cloud" class="icon-xl"></i></div>
+            <h3>Upload Documents</h3>
+            <p>Upload PDF, DOCX, PPTX, and TXT files for instant AI parsing.</p>
+        </div>
+
+        <div class="feature-card accent-bg-tan">
+            <div class="feature-icon"><i data-lucide="book-open-check" class="icon-xl"></i></div>
+            <h3>AI Summary</h3>
+            <p>Extract core concepts and summaries from long reading materials.</p>
+        </div>
+
+        <div class="feature-card accent-bg-yellow">
+            <div class="feature-icon"><i data-lucide="list-checks" class="icon-xl"></i></div>
+            <h3>Quiz & Flashcards</h3>
+            <p>Generate practice questions and flashcards in seconds.</p>
+        </div>
+
+        <div class="feature-card accent-bg-warm">
+            <div class="feature-icon"><i data-lucide="bot" class="icon-xl"></i></div>
+            <h3>AI Tutor</h3>
+            <p>Get personalized explanations from your AI study assistant.</p>
+        </div>
+
+        <div class="feature-card accent-bg-green">
+            <div class="feature-icon"><i data-lucide="line-chart" class="icon-xl"></i></div>
+            <h3>Analytics</h3>
+            <p>Monitor your performance, streak, and target weak areas.</p>
+        </div>
+
+        <div class="feature-card accent-bg-tan">
+            <div class="feature-icon"><i data-lucide="award" class="icon-xl"></i></div>
+            <h3>Leaderboards</h3>
+            <p>Climb global rankings, gain XP, and unlock achievement badges.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= LEADERBOARD ================= -->
+<section class="leaderboard-section" id="leaderboard">
+    <div class="section-title">
+        <span class="eyebrow"><i data-lucide="trophy"></i> Rankings</span>
+        <h2>Global Student Leaderboard</h2>
+        <p>Compete with top learners by practicing quizzes and completing daily study goals.</p>
+    </div>
+
+    <div class="leaderboard-container">
+        {% if leaderboard_users %}
+            <div class="leaderboard-list">
+                {% for profile in leaderboard_users %}
+                <div class="leaderboard-item rank-{{ forloop.counter }}">
+                    <div class="rank-badge">
+                        {% if forloop.counter == 1 %}
+                            <i data-lucide="crown" class="gold-crown icon-lg"></i>
+                        {% else %}
+                            #{{ forloop.counter }}
+                        {% endif %}
+                    </div>
+                    <div class="user-avatar">
+                        {% if profile.avatar %}
+                            <img src="{{ profile.avatar.url }}" alt="{{ profile.user.get_full_name }}">
+                        {% else %}
+                            <span>{{ profile.user.first_name|default:profile.user.username|slice:":1"|upper }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="user-details">
+                        <h4>{{ profile.user.get_full_name|default:profile.user.username }}</h4>
+                        <span class="user-level">Level {{ profile.level }}</span>
+                    </div>
+                    <div class="user-xp">
+                        <i data-lucide="sparkles" class="icon-sm"></i>
+                        <strong>{{ profile.xp }}</strong> XP
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No leaderboard data available yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- ================= WORKFLOW ================= -->
+<section class="workflow" id="workflow">
+    <div class="section-title">
+        <span class="eyebrow"><i data-lucide="git-merge"></i> Process</span>
+        <h2>How LearnHubWeb Works</h2>
+    </div>
+
+    <div class="workflow-container">
+        <div class="step">
+            <div class="step-icon"><i data-lucide="file-up" class="icon-lg"></i></div>
+            <h3>1. Upload</h3>
+            <p>Import your lecture files.</p>
+        </div>
+        <div class="step">
+            <div class="step-icon"><i data-lucide="cpu" class="icon-lg"></i></div>
+            <h3>2. AI Analysis</h3>
+            <p>Parses key concepts.</p>
+        </div>
+        <div class="step">
+            <div class="step-icon"><i data-lucide="file-text" class="icon-lg"></i></div>
+            <h3>3. Summarize</h3>
+            <p>Generates study notes.</p>
+        </div>
+        <div class="step">
+            <div class="step-icon"><i data-lucide="layers" class="icon-lg"></i></div>
+            <h3>4. Practice</h3>
+            <p>Builds quizzes & flashcards.</p>
+        </div>
+        <div class="step">
+            <div class="step-icon"><i data-lucide="trending-up" class="icon-lg"></i></div>
+            <h3>5. Track</h3>
+            <p>Earn XP and view rank.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FEEDBACKS ================= -->
+<section class="feedbacks" id="feedbacks">
+    <div class="section-title">
+        <span class="eyebrow"><i data-lucide="message-square-quote"></i> Feedbacks</span>
+        <h2>Loved By Students</h2>
+        <p>See how LearnHubWeb helps students excel in their studies.</p>
+    </div>
+
+    <div class="feedback-grid">
+        {% if feedbacks %}
+            {% for review in feedbacks %}
+            <div class="feedback-card">
+                <div class="rating-stars">
+                    {% for i in "12345" %}
+                        <i data-lucide="star" class="icon-sm star-filled"></i>
+                    {% endfor %}
+                </div>
+                <p class="comment-text">"{{ review.comment|default:"Great platform for studying!" }}"</p>
+                <div class="reviewer-info">
+                    <div class="avatar-sm">
+                        {{ review.user.first_name|default:review.user.username|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <h4>{{ review.user.get_full_name|default:review.user.username }}</h4>
+                        <span class="date">{{ review.created_at|date:"M d, Y" }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="feedback-card">
+                <p class="comment-text">"Uploading my lecture PDFs and getting instant quizzes saves hours of revision time!"</p>
+                <div class="reviewer-info">
+                    <div class="avatar-sm">M</div>
+                    <div>
+                        <h4>Mika Javier</h4>
+                        <span class="date">Verified Student</span>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+    <div class="section-title">
+        <span class="eyebrow"><i data-lucide="help-circle"></i> FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-list">
+        <div class="faq-item">
+            <div class="faq-question">
+                <h3>What file types can I upload?</h3>
+                <i data-lucide="chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>You can upload PDF, DOCX, PPTX, and TXT files. LearnHubWeb reads the content and prepares summaries and quizzes.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">
+                <h3>How does the AI quiz generator work?</h3>
+                <i data-lucide="chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>After your file is parsed, our AI builds practice items in formats including multiple choice and flashcards.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="logo">
+            <i data-lucide="graduation-cap" class="icon-lg"></i>
+            <span>LearnHubWeb</span>
+        </div>
+        <p>&copy; 2026 LearnHubWeb. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses | LearnHubWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Preserved Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Link to modular stylesheets -->
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/_courses.css' %}">
+
+    <!-- Skeleton Loading & Utility Styles -->
+    <style>
+        .skeleton {
+            background: linear-gradient(90deg, var(--clay-bg-alt) 25%, var(--clay-surface) 50%, var(--clay-bg-alt) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+            border-radius: var(--radius-sm);
+        }
+
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-title { height: 28px; width: 40%; margin-bottom: 12px; }
+        .skeleton-text { height: 16px; width: 70%; margin-bottom: 8px; }
+        .skeleton-thumbnail { height: 140px; width: 100%; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+        .skeleton-btn { height: 32px; width: 80px; border-radius: var(--radius-pill); }
+
+        .courses-skeleton-view { display: block; }
+        .courses-actual-content { display: none; }
+
+        .content-loaded .courses-skeleton-view { display: none; }
+        .content-loaded .courses-actual-content { display: block; }
+
+        .header-search {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-search i {
+            position: absolute;
+            left: 12px;
+            color: var(--ink-muted);
+            font-size: 0.9rem;
+        }
+
+        .header-search input {
+            width: 100%;
+            padding: 8px 12px 8px 36px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--clay-bg-alt);
+            background: var(--clay-surface);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--ink);
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+
+        .header-search input:focus {
+            border-color: var(--clay-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout" id="courses-wrapper">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+
+                <!-- ================= SKELETON LOADING VIEW ================= -->
+                <div class="courses-skeleton-view">
+                    <section class="welcome-panel clay-raised">
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                    </section>
+
+                    <div class="courses-toolbar">
+                        <div class="course-tabs-filter" style="gap: 8px;">
+                            <div class="skeleton skeleton-btn"></div>
+                            <div class="skeleton skeleton-btn"></div>
+                            <div class="skeleton skeleton-btn"></div>
+                        </div>
+                        <div class="skeleton" style="width: 280px; height: 36px; border-radius: var(--radius-pill);"></div>
+                    </div>
+
+                    <div class="courses-grid">
+                        <div class="clay-raised course-card">
+                            <div class="skeleton skeleton-thumbnail"></div>
+                            <div class="course-body">
+                                <div class="skeleton skeleton-text" style="width: 30%;"></div>
+                                <div class="skeleton skeleton-text" style="width: 80%; height: 20px;"></div>
+                                <div class="skeleton skeleton-text" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="clay-raised course-card">
+                            <div class="skeleton skeleton-thumbnail"></div>
+                            <div class="course-body">
+                                <div class="skeleton skeleton-text" style="width: 30%;"></div>
+                                <div class="skeleton skeleton-text" style="width: 80%; height: 20px;"></div>
+                                <div class="skeleton skeleton-text" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="clay-raised course-card">
+                            <div class="skeleton skeleton-thumbnail"></div>
+                            <div class="course-body">
+                                <div class="skeleton skeleton-text" style="width: 30%;"></div>
+                                <div class="skeleton skeleton-text" style="width: 80%; height: 20px;"></div>
+                                <div class="skeleton skeleton-text" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= ACTUAL CONTENT VIEW ================= -->
+                <div class="courses-actual-content">
+                    <!-- Page Header Panel -->
+                    <section class="welcome-panel clay-raised">
+                        <div class="welcome-text">
+                            <span class="eyebrow">Learning Center</span>
+                            <h2>My Enrolled Courses 📚</h2>
+                            <p>Track your learning progress, pick up where you left off, and manage your subjects.</p>
+                        </div>
+                    </section>
+
+                    <!-- Dynamic Course Filters & Search -->
+                    <div class="courses-toolbar">
+                        <div class="course-tabs-filter">
+                            <button class="filter-tab active" data-filter="all">All Courses (<span id="count-all">{{ total_count }}</span>)</button>
+                            <button class="filter-tab" data-filter="in-progress">In Progress (<span id="count-progress">{{ in_progress_count }}</span>)</button>
+                            <button class="filter-tab" data-filter="completed">Completed (<span id="count-completed">{{ completed_count }}</span>)</button>
+                        </div>
+                        <div class="header-search" style="width: 280px; margin: 0;">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="course-search-input" placeholder="Search my courses...">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Course Grid Layout -->
+                    <div class="courses-grid" id="courses-grid">
+                        {% for course in courses %}
+                            <div class="clay-raised course-card" data-status="{{ course.status }}" data-title="{{ course.title|lower }} {{ course.category|lower }}">
+                                <div class="course-thumbnail" style="{% if course.status == 'completed' %}background: #E6F4EA; color: #137333;{% else %}background: var(--clay-primary-soft); color: var(--clay-primary-dark);{% endif %}">
+                                    <i data-lucide="{{ course.icon_name }}"></i>
+                                </div>
+                                <div class="course-body">
+                                    <span class="tag">{{ course.category }}</span>
+                                    <h3>{{ course.title }}</h3>
+                                    <p>{{ course.description }}</p>
+                                    
+                                    <div class="course-progress-section">
+                                        <div class="box-header" style="margin-bottom: 6px;">
+                                            <span style="font-size: 0.8rem;">Progress</span>
+                                            <span style="font-size: 0.8rem; font-weight: 600;">{{ course.progress_percentage }}%</span>
+                                        </div>
+                                        <div class="progress-bar-container" style="margin-bottom: 12px;">
+                                            <div class="progress-bar-fill" style="width: {{ course.progress_percentage }}%; {% if course.status == 'completed' %}background: #137333;{% endif %}"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="course-footer">
+                                    {% if course.status == 'completed' %}
+                                        <span style="font-size: 0.78rem; color: #137333; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                                            <i data-lucide="check-circle-2" style="width: 14px; height: 14px;"></i> Completed
+                                        </span>
+                                        <a href="#" class="btn-primary btn-sm" style="background: #137333;">Review</a>
+                                    {% else %}
+                                        <span style="font-size: 0.78rem; display: flex; align-items: center; gap: 4px;">
+                                            <i data-lucide="clock" style="width: 14px; height: 14px;"></i> {{ course.completed_modules }}/{{ course.total_modules }} Modules
+                                        </span>
+                                        <a href="#" class="btn-primary btn-sm">Continue</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% empty %}
+                            <div class="clay-raised widget-box" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                                <h3>No courses found</h3>
+                                <p>You haven't enrolled in any courses yet.</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <!-- Scripts: Lucide Icons, Skeleton Loader & Dynamic Filtering -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render Lucide Icons safely
+            if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+
+            // Reveal main content after simulated initial load
+            setTimeout(() => {
+                const wrapper = document.getElementById('courses-wrapper');
+                if (wrapper) {
+                    wrapper.classList.add('content-loaded');
+                }
+            }, 400);
+
+            // Client-Side Tab Filtering & Dynamic Search Functionality
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            const searchInput = document.getElementById('course-search-input');
+            const courseCards = document.querySelectorAll('.course-card');
+
+            let currentFilter = 'all';
+
+            function filterCourses() {
+                const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+                courseCards.forEach(card => {
+                    const status = card.getAttribute('data-status');
+                    const titleData = card.getAttribute('data-title').toLowerCase();
+
+                    const matchesFilter = (currentFilter === 'all') || (status === currentFilter);
+                    const matchesSearch = titleData.includes(query);
+
+                    if (matchesFilter && matchesSearch) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    filterTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentFilter = tab.getAttribute('data-filter');
+                    filterCourses();
+                });
+            });
+
+            if (searchInput) {
+                searchInput.addEventListener('input', filterCourses);
+            }
+        });
+    </script>
+</body>
+</html>

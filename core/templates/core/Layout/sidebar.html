@@ -1,0 +1,119 @@
+{% load static %}
+<!-- SweetAlert2 CSS & JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Lucide Icons CDN -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<aside class="dashboard-sidebar">
+    <div class="sidebar-logo">
+        <i data-lucide="graduation-cap"></i>
+        <span>LearnHubWeb</span>
+    </div>
+    <ul class="sidebar-nav">
+        <li><a href="{% url 'DashboardPage' %}" {% if request.resolver_match.url_name == 'DashboardPage' %}class="active"{% endif %}><i data-lucide="home"></i> Dashboard</a></li>
+        <li><a href="{% url 'CoursesPage' %}" {% if request.resolver_match.url_name == 'CoursesPage' %}class="active"{% endif %}><i data-lucide="book-open"></i> My Courses</a></li>
+        <li><a href="{% url 'UploadNotesPage' %}" {% if request.resolver_match.url_name == 'UploadNotesPage' %}class="active"{% endif %}><i data-lucide="upload"></i> Upload Notes</a></li>
+        <li><a href="{% url 'AiTutorPage' %}" {% if request.resolver_match.url_name == 'AiTutorPage' %}class="active"{% endif %}><i data-lucide="bot"></i> AI Tutor</a></li>
+        <li><a href="{% url 'StudyNowPage' %}" {% if request.resolver_match.url_name == 'StudyNowPage' %}class="active"{% endif %}><i data-lucide="book-marked"></i> Study Now</a></li>
+        <li><a href="{% url 'AskMrFoolPage' %}" {% if request.resolver_match.url_name == 'AskMrFoolPage' %}class="active"{% endif %}><i data-lucide="sparkles"></i> Ask Mr. Fool</a></li>
+        <li><a href="{% url 'AnalyticsPage' %}" {% if request.resolver_match.url_name == 'AnalyticsPage' %}class="active"{% endif %}><i data-lucide="line-chart"></i> Analytics</a></li>
+        
+        <!-- Gamification Hub Submenu -->
+        <li class="sidebar-dropdown-group {% if 'Gamification' in request.resolver_match.url_name %}open active-parent{% endif %}">
+            <div class="sidebar-dropdown-main {% if 'Gamification' in request.resolver_match.url_name %}active-main{% endif %}">
+                <a href="{% url 'GamificationOverviewPage' %}" class="sidebar-main-link">
+                    <i data-lucide="gamepad-2"></i> Gamification Hub
+                </a>
+                <div class="sidebar-dropdown-toggle">
+                    <span class="badge-pill" style="font-size: 0.7rem; padding: 2px 8px; background: var(--clay-primary-soft); color: var(--clay-primary-dark); font-weight: 600;">
+                        Lvl {{ user_level|default:"1" }}
+                    </span>
+                    <i data-lucide="chevron-down" class="dropdown-arrow"></i>
+                </div>
+            </div>
+            <ul class="sidebar-submenu">
+                <li>
+                    <a href="{% url 'GamificationOverviewPage' %}" {% if request.resolver_match.url_name == 'GamificationOverviewPage' %}class="active"{% endif %}>
+                        <i data-lucide="trophy"></i> Overview & Rewards
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'GamificationStreakPage' %}" {% if request.resolver_match.url_name == 'GamificationStreakPage' %}class="active"{% endif %}>
+                        <i data-lucide="flame"></i> Study Streak <span class="sidebar-sub-badge">{{ study_streak|default:"0" }} Sessions</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'GamificationChallengesPage' %}" {% if request.resolver_match.url_name == 'GamificationChallengesPage' %}class="active"{% endif %}>
+                        <i data-lucide="zap"></i> Daily Challenges
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'GamificationBadgesPage' %}" {% if request.resolver_match.url_name == 'GamificationBadgesPage' %}class="active"{% endif %}>
+                        <i data-lucide="award"></i> Badges & Milestones
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- User Profile & Settings Module -->
+        <li>
+            <a href="{% url 'SettingsPage' %}" {% if 'Settings' in request.resolver_match.url_name %}class="active"{% endif %}>
+                <i data-lucide="settings"></i> Settings & Profile
+            </a>
+        </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+        <form action="{% url 'landingPage' %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn"><i data-lucide="log-out"></i> Log Out</button>
+        </form>
+    </div>
+</aside>
+
+<style>
+  html { scroll-behavior: smooth; }
+  .dashboard-sidebar { width: 260px; background: var(--clay-surface); border-right: 1px solid var(--clay-bg-alt); display: flex; flex-direction: column; padding: 30px 20px; position: sticky; top: 0; height: 100vh; }
+  .sidebar-logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--ink); margin-bottom: 40px; padding-left: 10px; }
+  .sidebar-logo i { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); background: var(--clay-primary); color: #fff; }
+  .sidebar-nav { display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; }
+  .sidebar-nav::-webkit-scrollbar { width: 4px; }
+  .sidebar-nav::-webkit-scrollbar-thumb { background: var(--clay-bg-alt); border-radius: var(--radius-pill); }
+  .sidebar-nav a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius-sm); font-weight: 500; font-size: 0.95rem; color: var(--ink-muted); transition: all var(--transition-fast); text-decoration: none; }
+  .sidebar-nav a:hover, .sidebar-nav a.active { color: var(--clay-primary-dark); background: var(--clay-primary-soft); }
+  .sidebar-nav a i, .sidebar-dropdown-main i, .sidebar-submenu i, .sidebar-footer i { width: 18px; height: 18px; }
+  .sidebar-dropdown-main { display: flex; align-items: center; justify-content: space-between; border-radius: var(--radius-sm); transition: all var(--transition-fast); }
+  .sidebar-dropdown-main:hover, .sidebar-dropdown-main.active-main { background: var(--clay-primary-soft); }
+  .sidebar-main-link { flex: 1; display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-weight: 500; font-size: 0.95rem; color: var(--ink-muted); }
+  .sidebar-dropdown-main.active-main .sidebar-main-link { color: var(--clay-primary-dark); }
+  .sidebar-dropdown-toggle { padding: 12px 16px; cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--ink-muted); }
+  .sidebar-dropdown-group .sidebar-submenu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-in-out; padding-left: 16px; background: rgba(0, 0, 0, 0.015); border-radius: var(--radius-sm); margin-top: 4px; display: flex; flex-direction: column; gap: 2px; }
+  .sidebar-dropdown-group.open .sidebar-submenu { max-height: 440px; padding-top: 6px; padding-bottom: 6px; }
+  .sidebar-dropdown-group.open .dropdown-arrow { transform: rotate(180deg); }
+  .dropdown-arrow { transition: transform 0.2s ease; }
+  .sidebar-submenu li a { font-size: 0.85rem !important; padding: 9px 12px !important; opacity: 0.85; }
+  .sidebar-submenu li a:hover, .sidebar-submenu li a.active { opacity: 1; background: var(--clay-primary-soft); color: var(--clay-primary-dark); border-radius: var(--radius-sm); }
+  .sidebar-sub-badge { margin-left: auto; font-size: 0.7rem; background: rgba(229, 83, 83, 0.1); color: #e55353; padding: 2px 7px; border-radius: var(--radius-pill); font-weight: 700; }
+  .sidebar-footer { padding-top: 20px; border-top: 1px solid var(--clay-bg-alt); }
+  .logout-btn { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: transparent; border: none; border-radius: var(--radius-sm); font-family: var(--font-body); font-weight: 600; color: #e55353; cursor: pointer; transition: background var(--transition-fast); }
+  .logout-btn:hover { background: rgba(229, 83, 83, 0.1); }
+  @media (max-width: 768px) { .dashboard-sidebar { display: none; } }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('.sidebar-dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.closest('.sidebar-dropdown-group').classList.toggle('open');
+      });
+    });
+  });
+</script>

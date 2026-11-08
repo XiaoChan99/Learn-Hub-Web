@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamification Hub | Badges & Milestones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/achievements.css' %}">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <section class="welcome-panel clay-raised skeleton-target skeleton" style="margin-bottom: 24px;">
+                    <div class="welcome-text">
+                        <span class="eyebrow">Gamification Hub</span>
+                        <h2>Badges & Milestones <i data-lucide="award"></i></h2>
+                        <p>Earn badges based on your performance, score points, and study quiz accomplishments.</p>
+                    </div>
+                </section>
+
+                <div class="clay-raised widget-box skeleton-target skeleton">
+                    <div class="box-header" style="margin-bottom: 20px;">
+                        <h3><i data-lucide="medal" style="color: var(--clay-primary);"></i> Achievement Badges</h3>
+                        <span style="font-size: 0.85rem; font-weight: 600; color: var(--clay-primary-dark);">
+                            {{ unlocked_count }} / {{ total_badges }} Unlocked
+                        </span>
+                    </div>
+
+                    <div class="badges-grid">
+                        {% for badge in badges %}
+                            <div class="badge-item {% if badge.unlocked %}unlocked{% else %}locked{% endif %}">
+                                <div class="badge-circle">
+                                    <i data-lucide="{% if badge.unlocked %}{{ badge.icon }}{% else %}lock{% endif %}"></i>
+                                </div>
+                                <h4>{{ badge.name }}</h4>
+                                <p>{{ badge.desc }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            setTimeout(function() {
+                document.querySelectorAll('.skeleton-target').forEach(el => el.classList.remove('skeleton'));
+            }, 300);
+        });
+    </script>
+</body>
+</html>

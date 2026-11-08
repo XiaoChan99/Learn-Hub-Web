@@ -1,0 +1,427 @@
+/* ==========================================================================
+   Variables & Root Theme Definition
+   ========================================================================== */
+:root {
+  --clay-bg: #F9F8F6;
+  --clay-bg-alt: #F0EDE6;
+  --clay-surface: #FFFFFF;
+  --clay-primary: #889063;
+  --clay-primary-dark: #6E744F;
+  --clay-primary-soft: #F1F3EC;
+  --clay-secondary: #CFBB99;
+  --clay-secondary-dark: #B59D77;
+  --ink: #2B2D26;
+  --ink-muted: #606355;
+  --ink-soft: #8A8E7D;
+  --shadow-dark: rgba(43, 45, 38, 0.06);
+  --shadow-dark-strong: rgba(43, 45, 38, 0.12);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --font-display: 'Fredoka', 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --transition-fast: 0.15s ease;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --clay-bg: #1B1D18;
+  --clay-bg-alt: #242720;
+  --clay-surface: #2C3028;
+  --clay-primary: #889063;
+  --clay-primary-dark: #A1A87E;
+  --clay-primary-soft: #383D31;
+  --clay-secondary: #CFBB99;
+  --clay-secondary-dark: #E2D3B8;
+  --ink: #F4F5F0;
+  --ink-muted: #B5B8A8;
+  --ink-soft: #8A8E7D;
+  --shadow-dark: rgba(0, 0, 0, 0.2);
+  --shadow-dark-strong: rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Base & Reset Styles
+   ========================================================================== */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--clay-bg);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+p, span { 
+  color: var(--ink-muted); 
+}
+
+a { 
+  text-decoration: none; 
+  color: inherit; 
+}
+
+ul { 
+  list-style: none; 
+}
+
+.clay-raised {
+  background: var(--clay-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--clay-bg-alt);
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+/* ==========================================================================
+   Layout Containers & Grid
+   ========================================================================== */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboard-content {
+  padding: 40px;
+  flex: 1;
+}
+
+.welcome-panel {
+  padding: 36px 40px;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clay-primary);
+  background: var(--clay-primary-soft);
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 10px;
+}
+
+.welcome-text h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  margin-bottom: 6px;
+}
+
+.upload-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 968px) {
+  .upload-layout-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-content {
+    padding: 20px;
+  }
+}
+
+/* ==========================================================================
+   Upload Area & Drop Zone
+   ========================================================================== */
+.drop-zone {
+  border: 2px dashed var(--clay-primary);
+  border-radius: var(--radius-lg);
+  background: var(--clay-surface);
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+  background: var(--clay-primary-soft);
+  border-color: var(--clay-primary-dark);
+}
+
+.drop-zone [data-lucide] {
+  width: 48px;
+  height: 48px;
+  color: var(--clay-primary);
+  margin-bottom: 12px;
+}
+
+.format-badges {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.format-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--clay-bg);
+  border: 1px solid var(--clay-bg-alt);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-muted);
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  width: 100%;
+  height: 10px;
+  background: var(--clay-bg-alt);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--clay-primary);
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Pasted Raw Text Container
+   ========================================================================== */
+.pasted-text-card {
+  margin-top: 24px;
+}
+
+.pasted-text-card textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--clay-bg-alt);
+  background: var(--clay-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.pasted-text-card textarea:focus {
+  border-color: var(--clay-primary);
+  background: var(--clay-surface);
+}
+
+/* ==========================================================================
+   Buttons & Actions
+   ========================================================================== */
+.btn-primary {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  background: var(--clay-primary);
+  color: #fff;
+  transition: background var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background: var(--clay-primary-dark);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   File Library Table
+   ========================================================================== */
+.library-section {
+  margin-top: 32px;
+}
+
+.file-library-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.file-library-table th,
+.file-library-table td {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--clay-bg-alt);
+}
+
+.file-library-table th {
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--clay-bg);
+}
+
+.file-action-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.action-icon-btn {
+  background: var(--clay-bg);
+  border: 1px solid var(--clay-bg-alt);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ink);
+  transition: all var(--transition-fast);
+}
+
+.action-icon-btn:hover {
+  background: var(--clay-primary-soft);
+  color: var(--clay-primary-dark);
+}
+
+.action-icon-btn.delete:hover {
+  background: rgba(229, 83, 83, 0.1);
+  color: #e55353;
+}
+
+/* ==========================================================================
+   Skeleton Loading Animation Pattern
+   ========================================================================== */
+.skeleton {
+  background: linear-gradient(90deg, var(--clay-bg-alt) 25%, var(--clay-bg) 50%, var(--clay-bg-alt) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton-loading {
+  0% { 
+    background-position: 200% 0; 
+  }
+  100% { 
+    background-position: -200% 0; 
+  }
+}
+
+.skeleton-row {
+  height: 48px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.skeleton-text-area {
+  height: 140px;
+  width: 100%;
+}
+
+.spin {
+  animation: spin-animation 1s linear infinite;
+}
+
+@keyframes spin-animation {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   SweetAlert2 Themed Overrides
+   ========================================================================== */
+.swal2-popup.clay-swal-popup {
+  background: var(--clay-surface) !important;
+  color: var(--ink) !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--clay-bg-alt) !important;
+  font-family: var(--font-body) !important;
+  box-shadow: 0 10px 30px var(--shadow-dark-strong) !important;
+}
+
+.swal2-title.clay-swal-title {
+  font-family: var(--font-display) !important;
+  color: var(--ink) !important;
+  font-size: 1.4rem !important;
+  margin-top: 8px !important;
+}
+
+.swal2-html-container {
+  color: var(--ink-muted) !important;
+  font-size: 0.9rem !important;
+}
+
+.swal-lucide-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.swal-lucide-icon.success { 
+  color: var(--clay-primary); 
+}
+
+.swal-lucide-icon.error { 
+  color: #e55353; 
+}
+
+.swal-lucide-icon.warning { 
+  color: var(--clay-secondary-dark); 
+}
+/* Expanded Textarea Input Fix */
+textarea.raw-textarea {
+  width: 100%;
+  min-height: 150px;
+  max-height: 350px;
+  padding: 12px 14px;
+  background: var(--clay-bg);
+  border: 1px solid var(--clay-bg-alt);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color var(--transition-fast);
+}
+
+textarea.raw-textarea:focus {
+  outline: none;
+  border-color: var(--clay-primary);
+}
+
+/* Font Awesome Icon Fix (Prevents CSS font override bugs) */
+i.fa-solid,
+i.fa-regular,
+i.fa-brands {
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+}

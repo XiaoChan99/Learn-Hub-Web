@@ -1,0 +1,156 @@
+<!-- core/ask_mr_fool.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Mr. Fool | LearnHubWeb AI Tutor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+     <link rel="stylesheet" href="{% static 'core/styles/ai_tutor.css' %}">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <section class="welcome-panel clay-raised" style="margin-bottom: 20px;">
+                    <div class="welcome-text">
+                        <span class="eyebrow">Interactive AI Companion</span>
+                        <h2>Ask Mr. Fool 🧙‍♂️</h2>
+                        <p>Your wise yet quirky study companion. Ask any question about your notes, complex formulas, or tricky algorithms!</p>
+                    </div>
+                </section>
+
+                <!-- Chat Workspace Container -->
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-header-info">
+                            <div class="chat-avatar-badge">
+                                <i class="fa-solid fa-hat-wizard"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 1rem; color: var(--ink); margin-bottom: 2px;">Mr. Fool</h4>
+                                <span style="font-size: 0.75rem; color: #137333; font-weight: 600;"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> Online & Ready to Help</span>
+                            </div>
+                        </div>
+                        <button type="button" id="clear-chat-btn" class="clay-btn" style="background: var(--clay-surface); border: 1px solid var(--clay-bg-alt); padding: 6px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; cursor: pointer;">
+                            <i class="fa-solid fa-rotate-right"></i> Reset Chat
+                        </button>
+                    </div>
+
+                    <div id="chat-messages" class="chat-messages-area">
+                        <!-- Initial Bot Greeting -->
+                        <div class="chat-message bot">
+                            <div class="chat-avatar-badge" style="width: 32px; height: 32px; font-size: 0.9rem;">
+                                <i class="fa-solid fa-hat-wizard"></i>
+                            </div>
+                            <div class="message-bubble">
+                                Greetings, traveler of knowledge! I am <strong>Mr. Fool</strong>. What puzzling concept shall we untangle together today? Feel free to ask about your uploaded study materials or tricky homework problems!
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="chat-form" class="chat-input-bar">
+                        {% csrf_token %}
+                        <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask Mr. Fool anything about your courses..." autocomplete="off" required>
+                        <button type="submit" class="chat-send-btn">
+                            <i class="fa-solid fa-paper-plane"></i> Send
+                        </button>
+                    </form>
+                </div>
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <!-- Chat Interaction Script -->
+    <script>
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input");
+    const chatMessages = document.getElementById("chat-messages");
+    const clearChatBtn = document.getElementById("clear-chat-btn");
+
+    function appendMessage(sender, text) {
+        const messageDiv = document.createElement("div");
+        messageDiv.className = `chat-message ${sender}`;
+        
+        if (sender === 'bot') {
+            messageDiv.innerHTML = `
+                <div class="chat-avatar-badge" style="width: 32px; height: 32px; font-size: 0.9rem;">
+                    <i class="fa-solid fa-hat-wizard"></i>
+                </div>
+                <div class="message-bubble">${text}</div>
+            `;
+        } else {
+            messageDiv.innerHTML = `
+                <div class="message-bubble">${text}</div>
+            `;
+        }
+        
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return messageDiv;
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const userText = chatInput.value.trim();
+        if (!userText) return;
+
+        // Display User Message
+        appendMessage('user', userText);
+        chatInput.value = "";
+
+        // Display Loading Indicator
+        const loadingDiv = appendMessage('bot', '<em>The Fool is gazing through the fog...</em>');
+
+        try {
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+            const response = await fetch('/api/ask-mr-fool/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify({ message: userText })
+            });
+
+            const data = await response.json();
+            
+            if (response.ok && data.reply) {
+                loadingDiv.querySelector('.message-bubble').innerHTML = data.reply.replace(/\n/g, '<br>');
+            } else {
+                loadingDiv.querySelector('.message-bubble').innerText = "The crimson light flicker... " + (data.error || "Failed to reach Mr. Fool.");
+            }
+        } catch (err) {
+            loadingDiv.querySelector('.message-bubble').innerText = "An unexpected error occurred while communicating through the fog.";
+        }
+    });
+
+    clearChatBtn.addEventListener("click", () => {
+        chatMessages.innerHTML = `
+            <div class="chat-message bot">
+                <div class="chat-avatar-badge" style="width: 32px; height: 32px; font-size: 0.9rem;">
+                    <i class="fa-solid fa-hat-wizard"></i>
+                </div>
+                <div class="message-bubble">
+                    The fog clears. What query do you wish to present to Mr. Fool today, Seeker?
+                </div>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>

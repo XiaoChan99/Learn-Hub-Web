@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy & Account | LearnHubWeb</title>
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/settings.css' %}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+            <main class="dashboard-content">
+                <div class="settings-container">
+                    <div class="settings-subpage-header">
+                        <a href="{% url 'SettingsPage' %}" class="clay-btn-back"><i data-lucide="arrow-left"></i> Back to Settings</a>
+                        <div class="settings-header" style="margin-top: 15px;">
+                            <h2><i data-lucide="lock"></i> Privacy & Data Settings</h2>
+                            <p>Manage public visibility and account deletion options.</p>
+                        </div>
+                    </div>
+
+                    {% if messages %}
+                        <div class="settings-messages" style="margin-bottom: 15px;">
+                            {% for message in messages %}
+                                <div class="clay-alert {% if message.tags %}clay-alert-{{ message.tags }}{% endif %}"
+                                     style="padding: 12px 16px; border-radius: 10px; margin-bottom: 8px;
+                                            {% if message.tags == 'success' %}background:#dcfce7;color:#166534;{% elif message.tags == 'error' %}background:#fef2f2;color:#991b1b;{% else %}background:#eff6ff;color:#1e40af;{% endif %}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <form method="POST" class="settings-form-container">
+                        {% csrf_token %}
+                        <div class="settings-card">
+                            <h3>Public Visibility</h3>
+                            <div class="setting-row" style="margin-top: 15px;">
+                                <div>
+                                    <span class="setting-title">Show on Public Leaderboards</span>
+                                    <span class="setting-desc">Allow other students to see your study points and rank.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" name="public_leaderboard" {% if profile.public_leaderboard %}checked{% endif %}>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-footer-actions">
+                            <button type="submit" class="clay-btn-primary"><i data-lucide="save"></i> Save Privacy Options</button>
+                        </div>
+                    </form>
+
+                    <div class="settings-card" style="margin-top: 20px; border: 1px solid #fca5a5; background-color: #fef2f2;">
+                        <h3 style="color: #991b1b;">Danger Zone</h3>
+                        <p style="font-size: 0.88rem; color: #7f1d1d; margin-top: 5px;">Permanently delete your account, course history, and study data. This cannot be undone.</p>
+
+                        <button type="button" id="open-delete-modal" class="clay-btn-danger" style="margin-top: 15px; background: #dc2626; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer;">
+                            <i data-lucide="trash-2"></i> Delete Account
+                        </button>
+
+                        <!-- Hidden confirmation form: revealed via JS, requires the user's password -->
+                        <form id="delete-account-form" method="POST" action="{% url 'DeleteAccount' %}" style="display: none; margin-top: 15px;">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label>Enter your password to confirm deletion</label>
+                                <input type="password" name="confirm_delete_password" class="clay-input" required autocomplete="current-password">
+                            </div>
+                            <button type="submit" class="clay-btn-danger" style="margin-top: 10px; background: #991b1b; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer;">
+                                <i data-lucide="alert-triangle"></i> Confirm Permanent Deletion
+                            </button>
+                            <button type="button" id="cancel-delete-modal" class="clay-btn-secondary" style="margin-top: 10px; margin-left: 8px;">Cancel</button>
+                        </form>
+                    </div>
+                </div>
+            </main>
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+    <script src="{% static 'core/js/settings.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const openBtn = document.getElementById('open-delete-modal');
+            const cancelBtn = document.getElementById('cancel-delete-modal');
+            const deleteForm = document.getElementById('delete-account-form');
+
+            if (openBtn && deleteForm) {
+                openBtn.addEventListener('click', function () {
+                    deleteForm.style.display = deleteForm.style.display === 'none' ? 'block' : 'none';
+                });
+            }
+            if (cancelBtn && deleteForm) {
+                cancelBtn.addEventListener('click', function () {
+                    deleteForm.style.display = 'none';
+                });
+            }
+            if (deleteForm) {
+                deleteForm.addEventListener('submit', function (e) {
+                    if (!confirm('This will permanently delete your account and all study data. Are you absolutely sure?')) {
+                        e.preventDefault();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

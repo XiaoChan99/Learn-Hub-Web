@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Preferences | LearnHubWeb</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/settings.css' %}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+            <main class="dashboard-content">
+                <div class="settings-container">
+                    <div class="settings-subpage-header">
+                        <a href="{% url 'SettingsPage' %}" class="clay-btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Settings</a>
+                        <div class="settings-header" style="margin-top: 15px;">
+                            <h2><i class="fa-solid fa-bell"></i> Notifications</h2>
+                            <p>Select what alerts, reminders, and notifications you want to receive.</p>
+                        </div>
+                    </div>
+
+                    {% if messages %}
+                        <div class="settings-messages" style="margin-bottom: 15px;">
+                            {% for message in messages %}
+                                <div class="clay-alert {% if message.tags %}clay-alert-{{ message.tags }}{% endif %}"
+                                     style="padding: 12px 16px; border-radius: 10px; margin-bottom: 8px;
+                                            {% if message.tags == 'success' %}background:#dcfce7;color:#166534;{% elif message.tags == 'error' %}background:#fef2f2;color:#991b1b;{% else %}background:#eff6ff;color:#1e40af;{% endif %}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <form method="POST" class="settings-form-container">
+                        {% csrf_token %}
+                        <div class="settings-card">
+                            <h3>Notification Preferences</h3>
+                            <div class="setting-row">
+                                <div><span class="setting-title">Study Reminders</span><span class="setting-desc">Daily nudges to review flashcards and notes.</span></div>
+                                <label class="switch"><input type="checkbox" name="notif_study" {% if profile.notif_study %}checked{% endif %}><span class="slider"></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <div><span class="setting-title">Quiz & Exam Alerts</span><span class="setting-desc">Warnings prior to scheduled quiz sessions.</span></div>
+                                <label class="switch"><input type="checkbox" name="notif_quiz" {% if profile.notif_quiz %}checked{% endif %}><span class="slider"></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <div><span class="setting-title">Daily Motivation & Streaks</span><span class="setting-desc">Keep your learning momentum burning.</span></div>
+                                <label class="switch"><input type="checkbox" name="notif_motivation" {% if profile.notif_motivation %}checked{% endif %}><span class="slider"></span></label>
+                            </div>
+                        </div>
+                        <div class="settings-footer-actions">
+                            <button type="submit" class="clay-btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Preferences</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+    <script src="{% static 'core/js/settings.js' %}"></script>
+</body>
+</html>

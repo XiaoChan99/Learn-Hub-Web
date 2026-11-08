@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamification Hub | Daily Challenges</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/achievements.css' %}">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <section class="welcome-panel clay-raised skeleton-target skeleton" style="margin-bottom: 24px;">
+                    <div class="welcome-text">
+                        <span class="eyebrow">Gamification Hub</span>
+                        <h2>Active Daily & Weekly Challenges <i data-lucide="zap"></i></h2>
+                        <p>Complete active tasks and challenges to earn bonus score multipliers and extra XP.</p>
+                    </div>
+                </section>
+
+                <div class="clay-raised widget-box skeleton-target skeleton">
+                    <div class="box-header" style="margin-bottom: 20px;">
+                        <h3><i data-lucide="target" style="color: var(--clay-primary);"></i> Challenges List</h3>
+                        <span class="badge-pill" style="background: var(--clay-primary-soft); color: var(--clay-primary-dark); font-size: 0.75rem; padding: 4px 12px; border-radius: var(--radius-pill);">Resets Daily</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <div class="challenge-card">
+                            <div class="challenge-icon"><i data-lucide="book-open"></i></div>
+                            <div class="challenge-info" style="flex: 1;">
+                                <h4>Daily Study Sprint</h4>
+                                <p>Complete at least 3 quiz sessions or flashcard reviews today.</p>
+                                <div class="progress-bar-container" style="height: 6px; margin: 8px 0 4px 0;">
+                                    <div class="progress-bar-fill" style="width: 75%;"></div>
+                                </div>
+                                <span style="font-size: 0.75rem; color: var(--ink-muted);">3 / 4 completed</span>
+                            </div>
+                            <span class="reward-tag">+150 XP</span>
+                        </div>
+
+                        <div class="challenge-card">
+                            <div class="challenge-icon secondary"><i data-lucide="calendar"></i></div>
+                            <div class="challenge-info" style="flex: 1;">
+                                <h4>Weekly Masterclass</h4>
+                                <p>Score over 80% on 5 study sessions this week.</p>
+                                <div class="progress-bar-container" style="height: 6px; margin: 8px 0 4px 0;">
+                                    <div class="progress-bar-fill" style="width: 60%;"></div>
+                                </div>
+                                <span style="font-size: 0.75rem; color: var(--ink-muted);">3 / 5 completed</span>
+                            </div>
+                            <span class="reward-tag">+500 XP</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            setTimeout(function() {
+                document.querySelectorAll('.skeleton-target').forEach(el => el.classList.remove('skeleton'));
+            }, 300);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<footer class="dashboard-footer">
+    <p>&copy; 2026 LearnHubWeb. All rights reserved.</p>
+    <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Support</a>
+    </div>
+</footer>
+
+<style>
+  .dashboard-footer {
+    background: var(--clay-surface);
+    border-top: 1px solid var(--clay-bg-alt);
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+
+  .dashboard-footer .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .dashboard-footer .footer-links a:hover {
+    color: var(--clay-primary);
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-footer {
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+      padding: 20px;
+    }
+  }
+</style>

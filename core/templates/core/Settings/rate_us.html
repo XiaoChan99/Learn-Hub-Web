@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Us & Feedback | LearnHubWeb</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/settings.css' %}">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <div class="settings-container">
+
+                    <div class="settings-subpage-header">
+                        <a href="{% url 'SettingsPage' %}" class="clay-btn-back">
+                            <i data-lucide="arrow-left"></i> Back to Settings
+                        </a>
+                        <div class="settings-header" style="margin-top: 15px;">
+                            <h2><i data-lucide="star"></i> Rate Us & Feedback</h2>
+                            <p>Help us make LearnHubWeb better by sharing your rating and feedback.</p>
+                        </div>
+                    </div>
+
+                    {% if messages %}
+                        <div class="settings-messages" style="margin-bottom: 15px;">
+                            {% for message in messages %}
+                                <div class="clay-alert {% if message.tags %}clay-alert-{{ message.tags }}{% endif %}"
+                                     style="padding: 12px 16px; border-radius: 10px; margin-bottom: 8px;
+                                            {% if message.tags == 'success' %}background:#dcfce7;color:#166534;{% elif message.tags == 'error' %}background:#fef2f2;color:#991b1b;{% else %}background:#eff6ff;color:#1e40af;{% endif %}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% if existing_review %}
+                        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">
+                            You previously rated us {{ existing_review.rating }}/5. Submitting again will add a new review.
+                        </p>
+                    {% endif %}
+
+                    <form id="standalone-rate-form" method="POST" class="settings-form-container">
+                        {% csrf_token %}
+
+                        <div class="settings-card">
+                            <h3>How would you rate LearnHub?</h3>
+                            <p>Click on the books to give us a rating between 1 and 5.</p>
+
+                            <div class="swal2-rate-container" style="align-items: flex-start; margin-bottom: 20px;">
+                                <div class="book-rating-group" id="inline-book-rating">
+                                    <button type="button" class="book-rating-item {% if existing_review.rating >= 1 %}active{% endif %}" data-value="1"><i data-lucide="book" style="width: 36px; height: 36px;"></i></button>
+                                    <button type="button" class="book-rating-item {% if existing_review.rating >= 2 %}active{% endif %}" data-value="2"><i data-lucide="book" style="width: 36px; height: 36px;"></i></button>
+                                    <button type="button" class="book-rating-item {% if existing_review.rating >= 3 %}active{% endif %}" data-value="3"><i data-lucide="book" style="width: 36px; height: 36px;"></i></button>
+                                    <button type="button" class="book-rating-item {% if existing_review.rating >= 4 %}active{% endif %}" data-value="4"><i data-lucide="book" style="width: 36px; height: 36px;"></i></button>
+                                    <button type="button" class="book-rating-item {% if existing_review.rating >= 5 %}active{% endif %}" data-value="5"><i data-lucide="book" style="width: 36px; height: 36px;"></i></button>
+                                </div>
+                                <input type="hidden" id="inline-selected-rating" name="rating" value="{{ existing_review.rating|default:0 }}">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="inline-review-comment">Your Feedback or Review (Optional)</label>
+                                <textarea id="inline-review-comment" name="comment" class="swal2-comment-input" style="height: 120px;" placeholder="Tell us what you love or what features you'd like to see added...">{{ existing_review.comment|default:'' }}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="settings-footer-actions">
+                            <button type="submit" class="clay-btn-primary">
+                                <i data-lucide="send"></i> Submit Review
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <script src="{% static 'core/js/settings.js' %}"></script>
+</body>
+</html>

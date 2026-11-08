@@ -1,0 +1,288 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor & Learning Module | LearnHubWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- SweetAlert2 CSS & JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/ai_tutor.css' %}">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <section class="welcome-panel clay-raised">
+                    <div class="welcome-text">
+                        <span class="eyebrow">Artificial Intelligence</span>
+                        <h2>AI Learning & Analysis Tutor 🤖</h2>
+                        <p>Select your uploaded notes to extract summaries, detect chapters, highlight core concepts, and build objectives automatically.</p>
+                    </div>
+                </section>
+
+                <div class="ai-workspace">
+                    <!-- Left Control Panel -->
+                    <div class="clay-raised left-control-panel">
+                        <h3 class="panel-title">Source Material</h3>
+                        
+                        <form id="ai-tutor-form">
+                            {% csrf_token %}
+                            
+                            <!-- Dynamic Document Select -->
+                            <div class="form-group-spaced">
+                                <label for="document-select" class="field-label">Choose Document</label>
+                                <div class="select-input-wrapper">
+                                    <i data-lucide="file-text" class="input-icon"></i>
+                                    <select id="document-select" class="custom-clay-select" required>
+                                        <option value="">-- Select from Library --</option>
+                                        {% for note in notes %}
+                                            <option value="{{ note.id }}">{{ note.filename }} ({{ note.file_format }})</option>
+                                        {% empty %}
+                                            <option value="" disabled>No uploaded notes found</option>
+                                        {% endfor %}
+                                    </select>
+                                    <i data-lucide="chevron-down" class="dropdown-arrow"></i>
+                                </div>
+                            </div>
+
+                            <!-- Analysis Mode Selection -->
+                            <div class="form-group-spaced-lg">
+                                <label for="ai-mode" class="field-label">AI Analysis Mode</label>
+                                <div class="select-input-wrapper">
+                                    <i data-lucide="sliders" class="input-icon"></i>
+                                    <select id="ai-mode" class="custom-clay-select">
+                                        <option value="comprehensive">Comprehensive Summary & Outline</option>
+                                        <option value="quick">Quick Key Concepts Only</option>
+                                        <option value="exam">Exam Preparation & Objectives</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="dropdown-arrow"></i>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="generate-ai-btn" class="btn-primary btn-generate-ai">
+                                <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+                                <span id="btn-text">Generate AI Insight</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Output Workspace -->
+                    <div id="ai-output-area" class="ai-output-container">
+                        <!-- Initial Empty State -->
+                        <div id="empty-state" class="clay-raised empty-ai-state-padded">
+                            <i data-lucide="bot" class="empty-ai-icon"></i>
+                            <h3 class="empty-ai-title">Your AI workspace is ready</h3>
+                            <p class="empty-ai-desc">Select a document on the left and click <strong>Generate AI Insight</strong> to analyze text.</p>
+                        </div>
+
+                        <!-- Skeleton Loader (Hidden by default) -->
+                        <div id="skeleton-loader" style="display: none;">
+                            <div class="skeleton-card clay-raised">
+                                <div class="skeleton-bar title"></div>
+                                <div class="skeleton-bar full"></div>
+                                <div class="skeleton-bar medium"></div>
+                            </div>
+                            <div class="skeleton-card clay-raised">
+                                <div class="skeleton-bar title"></div>
+                                <div class="skeleton-bar short"></div>
+                            </div>
+                            <div class="skeleton-card clay-raised">
+                                <div class="skeleton-bar title"></div>
+                                <div class="skeleton-bar full"></div>
+                                <div class="skeleton-bar medium"></div>
+                            </div>
+                        </div>
+
+                        <!-- Generated Content Container (Populated via JS) -->
+                        <div id="results-wrapper" style="display: none;"></div>
+                    </div>
+                </div>
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        const tutorForm = document.getElementById("ai-tutor-form");
+        const generateBtn = document.getElementById("generate-ai-btn");
+        const docSelect = document.getElementById("document-select");
+        const aiModeSelect = document.getElementById("ai-mode");
+        
+        const emptyState = document.getElementById("empty-state");
+        const skeletonLoader = document.getElementById("skeleton-loader");
+        const resultsWrapper = document.getElementById("results-wrapper");
+
+        /**
+         * Reusable SweetAlert2 with Lucide Icon support
+         */
+        function showSweetAlert(title, message, iconType = "success") {
+            const iconMarkup = iconType === "success" 
+                ? '<i data-lucide="check-circle-2" style="width: 48px; height: 48px; color: #889063;"></i>'
+                : '<i data-lucide="alert-triangle" style="width: 48px; height: 48px; color: #e55353;"></i>';
+
+            Swal.fire({
+                title: title,
+                html: message,
+                iconHtml: iconMarkup,
+                customClass: {
+                    icon: 'no-border-swal-icon'
+                },
+                confirmButtonText: 'Got it, Thanks!',
+                confirmButtonColor: 'var(--clay-primary)',
+                background: 'var(--clay-surface)',
+                color: 'var(--ink)',
+                didOpen: () => {
+                    lucide.createIcons();
+                }
+            });
+        }
+
+        // AJAX Handler for AI Generation
+        tutorForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const selectedNoteId = docSelect.value;
+            const selectedMode = aiModeSelect.value;
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            if (!selectedNoteId) {
+                showSweetAlert(
+                    "Missing Source Document", 
+                    "Please select a study material from your uploaded document library before initiating the AI Tutor analysis.", 
+                    "error"
+                );
+                return;
+            }
+
+            // Update UI to Loading state with Skeleton Loader
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = `<i data-lucide="loader-2" class="spin-icon" style="width: 18px; height: 18px;"></i> Processing AI...`;
+            lucide.createIcons();
+
+            emptyState.style.display = "none";
+            resultsWrapper.style.display = "none";
+            skeletonLoader.style.display = "block";
+
+            try {
+                const response = await fetch('/api/generate-ai-insight/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: JSON.stringify({ 
+                        note_id: selectedNoteId, 
+                        mode: selectedMode 
+                    })
+                });
+
+                const res = await response.json();
+
+                if (res.success) {
+                    const data = res.data;
+
+                    // Build dynamic result markup
+                    const modulesList = (data.modules || []).map(m => `<li>${m}</li>`).join('');
+                    const conceptsTags = (data.concepts || []).map(c => `<span class="concept-tag">#${c}</span>`).join('');
+                    const objectivesList = (data.objectives || []).map(o => `<li><i data-lucide="check-circle-2" class="objective-icon"></i> ${o}</li>`).join('');
+
+                    resultsWrapper.innerHTML = `
+                        <div class="ai-card-section">
+                            <div class="ai-card-header">
+                                <h3 class="ai-card-header-title"><i data-lucide="brain"></i> Executive Summary & Chapter Detection</h3>
+                                <span class="badge-pill">Generated Result</span>
+                            </div>
+                            <p class="ai-summary-text">${data.summary || 'No summary generated.'}</p>
+                            <div class="detected-chapters-box">
+                                <span class="detected-chapters-title">DETECTED CHAPTERS / MODULES</span>
+                                <ul class="detected-chapters-list">
+                                    ${modulesList || '<li>No explicit modules detected.</li>'}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="ai-card-section">
+                            <div class="ai-card-header">
+                                <h3 class="ai-card-header-title"><i data-lucide="tags"></i> Extracted Keywords & Core Concepts</h3>
+                                <span class="badge-pill">High Relevance</span>
+                            </div>
+                            <div class="concept-tags-row">
+                                ${conceptsTags || '<p style="font-size:0.85rem;">No key concepts identified.</p>'}
+                            </div>
+                        </div>
+
+                        <div class="ai-card-section">
+                            <div class="ai-card-header">
+                                <h3 class="ai-card-header-title"><i data-lucide="target"></i> Learning Objectives</h3>
+                                <span class="badge-pill">Curriculum Goals</span>
+                            </div>
+                            <ul class="objective-list">
+                                ${objectivesList || '<li><i data-lucide="check-circle-2" class="objective-icon"></i> Complete document review.</li>'}
+                            </ul>
+                            <div class="action-row-end">
+                                <button type="button" id="save-content-btn" class="btn-primary btn-flex-gap">
+                                    <i data-lucide="bookmark" style="width:16px; height:16px;"></i> Save Generated Content
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    // Hide skeleton and reveal output
+                    skeletonLoader.style.display = "none";
+                    resultsWrapper.style.display = "block";
+                    lucide.createIcons();
+
+                    showSweetAlert(
+                        "AI Analysis Complete!", 
+                        `Successfully extracted insights for your chosen document. Your study insights are ready below.`, 
+                        "success"
+                    );
+
+                    // Attach click event for "Save Content" button
+                    document.getElementById("save-content-btn").addEventListener("click", () => {
+                        showSweetAlert(
+                            "Content Saved Successfully", 
+                            "The generated summary, concepts, and learning objectives have been stored in your active course portfolio.", 
+                            "success"
+                        );
+                    });
+
+                } else {
+                    skeletonLoader.style.display = "none";
+                    emptyState.style.display = "block";
+                    showSweetAlert("AI Generation Error", res.message || "An error occurred while generating insights.", "error");
+                }
+            } catch (err) {
+                skeletonLoader.style.display = "none";
+                emptyState.style.display = "block";
+                showSweetAlert("Network Error", "Unable to connect to the AI service. Please try again later.", "error");
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.innerHTML = `<i data-lucide="sparkles" style="width: 18px; height: 18px;"></i> Generate AI Insight`;
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>

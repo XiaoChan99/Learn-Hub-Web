@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appearance Settings | LearnHubWeb</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/settings.css' %}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+            <main class="dashboard-content">
+                <div class="settings-container">
+                    <div class="settings-subpage-header">
+                        <a href="{% url 'SettingsPage' %}" class="clay-btn-back"><i data-lucide="arrow-left"></i> Back to Settings</a>
+                        <div class="settings-header" style="margin-top: 15px;">
+                            <h2><i data-lucide="palette"></i> Appearance Settings</h2>
+                            <p>Customize your dark mode preferences and visual themes.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Theme Customization</h3>
+                        <div class="setting-row" style="margin-top: 15px;">
+                            <div>
+                                <span class="setting-title">Toggle Light / Dark Mode</span>
+                                <span class="setting-desc">Switch between bright and dark interface styles. Applies across the whole site on this browser.</span>
+                            </div>
+                            <button type="button" id="settings-theme-toggle" class="clay-btn-secondary">
+                                <i data-lucide="moon" id="settings-theme-icon"></i> Switch Theme
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+    <script src="{% static 'core/js/settings.js' %}"></script>
+</body>
+</html>

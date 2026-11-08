@@ -1,0 +1,386 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ note.filename }} | LearnHubWeb</title>
+
+    <!-- Fonts & Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'core/styles/upload_notes.css' %}">
+
+    <style>
+        .note-preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .note-preview-title h2 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            word-break: break-word;
+        }
+
+        .note-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            font-size: 0.82rem;
+            color: var(--ink-soft);
+        }
+
+        .note-meta-row .format-tag {
+            text-transform: uppercase;
+        }
+
+        .note-preview-actions {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-secondary {
+            background: var(--clay-bg);
+            border: 1px solid rgba(0,0,0,0.06);
+            color: var(--ink-body, #333);
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary:hover { filter: brightness(0.97); }
+
+        .note-preview-body {
+            padding: 24px;
+        }
+
+        /* --- Organized Text Rendering --- */
+        .text-note-content {
+            max-width: 780px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--ink-body, #333);
+        }
+
+        .text-note-content h4 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin: 22px 0 10px;
+            color: var(--clay-primary-dark, #556042);
+            border-left: 4px solid var(--clay-primary, #889063);
+            padding-left: 10px;
+        }
+
+        .text-note-content h4:first-child { margin-top: 0; }
+
+        .text-note-content p {
+            margin: 0 0 14px;
+            white-space: pre-line;
+        }
+
+        .text-note-content ul,
+        .text-note-content ol {
+            margin: 0 0 14px;
+            padding-left: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .text-note-content li { margin: 0; }
+
+        .text-loading,
+        .text-error {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--ink-soft);
+            font-size: 0.9rem;
+        }
+
+        .text-error i { color: #e55353; font-size: 1.6rem; margin-bottom: 8px; display: block; }
+
+        /* --- PDF --- */
+        .pdf-frame-wrap iframe {
+            width: 100%;
+            height: 75vh;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: #525659;
+        }
+
+        /* --- Unsupported file fallback --- */
+        .unsupported-preview {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .unsupported-preview i {
+            font-size: 3.2rem;
+            color: var(--clay-primary-dark, #889063);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .unsupported-preview p {
+            color: var(--ink-soft);
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .note-preview-actions { width: 100%; }
+            .note-preview-actions .btn-secondary,
+            .note-preview-actions .btn-primary { flex: 1; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+
+                <div class="note-preview-header">
+                    <div class="note-preview-title">
+                        <a href="javascript:history.back()" class="btn-secondary" style="margin-bottom: 12px;">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Library
+                        </a>
+                        <h2>{{ note.filename }}</h2>
+                        <div class="note-meta-row">
+                            <span class="format-tag">{{ note.file_format }}</span>
+                            <span><i class="fa-regular fa-calendar"></i> {{ note.uploaded_at|date:"b d, Y" }}</span>
+                            {% if note.file_size_mb %}
+                            <span><i class="fa-regular fa-hard-drive"></i> {{ note.file_size_mb }} MB</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="note-preview-actions">
+                        {% if note.file %}
+                        <a href="{{ note.file.url }}" download class="btn-secondary">
+                            <i class="fa-solid fa-download"></i> Download
+                        </a>
+                        {% endif %}
+                        <button type="button" class="btn-primary delete-btn" data-id="{{ note.id }}" data-filename="{{ note.filename }}" style="padding: 10px 16px;">
+                            <i class="fa-regular fa-trash-can"></i> Delete
+                        </button>
+                    </div>
+                </div>
+
+                <section class="library-section clay-raised note-preview-body">
+                    {% if note.file_format|lower == 'pdf' %}
+                        <div class="pdf-frame-wrap">
+                            <iframe src="{{ note.file.url }}"></iframe>
+                        </div>
+
+                    {% elif note.file_format|lower == 'txt' %}
+                        {% if text_content is not None %}
+                            {{ text_content|json_script:"raw-note-text" }}
+                            <div id="text-note-content" class="text-note-content"></div>
+                        {% else %}
+                            <div class="text-error">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                Couldn't read this note's content. Try downloading it instead.
+                                {% if note.file %}
+                                <div style="margin-top: 14px;">
+                                    <a href="{{ note.file.url }}" download class="btn-primary" style="display: inline-block; padding: 10px 20px; text-decoration: none;">
+                                        <i class="fa-solid fa-download"></i> Download
+                                    </a>
+                                </div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+
+                    {% else %}
+                        <div class="unsupported-preview">
+                            <i class="fa-regular fa-file-word"></i>
+                            <p>Inline preview isn't available for <strong>.{{ note.file_format|upper }}</strong> files.<br>Download it to view the full content.</p>
+                            {% if note.file %}
+                            <a href="{{ note.file.url }}" download class="btn-primary" style="display: inline-block; padding: 10px 20px; text-decoration: none;">
+                                <i class="fa-solid fa-download"></i> Download & View
+                            </a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </section>
+
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <!-- SweetAlert2 JavaScript CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // --- Organize raw / pasted text content into a readable layout ---
+        const textContainer = document.getElementById('text-note-content');
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function looksLikeHeading(line) {
+            const trimmed = line.trim();
+            if (!trimmed) return false;
+            if (trimmed.length > 70) return false;
+            if (/[.?!]$/.test(trimmed)) return false;
+            // Ends with a colon, or is short & mostly capitalized / title-like
+            if (/:$/.test(trimmed)) return true;
+            const words = trimmed.split(/\s+/);
+            if (words.length <= 8 && trimmed === trimmed.toUpperCase() && /[A-Z]/.test(trimmed)) return true;
+            return false;
+        }
+
+        function looksLikeListLine(line) {
+            return /^\s*([-*•]|\d+[.)])\s+/.test(line);
+        }
+
+        function renderOrganizedText(raw) {
+            const text = raw.replace(/\r\n/g, '\n').trim();
+            if (!text) {
+                textContainer.innerHTML = `<div class="text-loading">This note is empty.</div>`;
+                return;
+            }
+
+            const blocks = text.split(/\n{2,}/);
+            let html = '';
+
+            blocks.forEach(block => {
+                const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+                if (lines.length === 0) return;
+
+                // Single short line that reads like a heading
+                if (lines.length === 1 && looksLikeHeading(lines[0])) {
+                    html += `<h4>${escapeHtml(lines[0].replace(/:$/, ''))}</h4>`;
+                    return;
+                }
+
+                // Block is (mostly) a bullet / numbered list
+                const listLines = lines.filter(looksLikeListLine);
+                if (listLines.length >= Math.max(1, Math.ceil(lines.length * 0.6))) {
+                    const isOrdered = /^\s*\d+[.)]/.test(lines[0]);
+                    const tag = isOrdered ? 'ol' : 'ul';
+                    html += `<${tag}>`;
+                    lines.forEach(line => {
+                        const cleaned = line.replace(/^\s*([-*•]|\d+[.)])\s+/, '');
+                        html += `<li>${escapeHtml(cleaned)}</li>`;
+                    });
+                    html += `</${tag}>`;
+                    return;
+                }
+
+                // Otherwise: a normal paragraph, first line promoted to heading if it looks like one
+                if (lines.length > 1 && looksLikeHeading(lines[0])) {
+                    html += `<h4>${escapeHtml(lines[0].replace(/:$/, ''))}</h4>`;
+                    lines.shift();
+                }
+
+                if (lines.length) {
+                    html += `<p>${escapeHtml(lines.join('\n'))}</p>`;
+                }
+            });
+
+            textContainer.innerHTML = html || `<p>${escapeHtml(text)}</p>`;
+        }
+
+        if (textContainer) {
+            const rawTextEl = document.getElementById('raw-note-text');
+            if (rawTextEl) {
+                try {
+                    const rawText = JSON.parse(rawTextEl.textContent);
+                    renderOrganizedText(rawText);
+                } catch (err) {
+                    textContainer.innerHTML = `
+                        <div class="text-error">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            Couldn't render this note's content.
+                        </div>`;
+                }
+            }
+        }
+
+        // Delete Button Handler (same behavior as library page)
+        document.addEventListener('click', (e) => {
+            const deleteBtn = e.target.closest('.delete-btn');
+            if (deleteBtn) {
+                const noteId = deleteBtn.dataset.id;
+                const filename = deleteBtn.dataset.filename;
+
+                Swal.fire({
+                    title: 'Delete File?',
+                    text: `Are you sure you want to delete "${filename}"?`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#e55353',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, Delete'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        fetch(`/api/notes/delete/${noteId}/`, {
+                            method: "POST",
+                            headers: { "X-CSRFToken": getCookie('csrftoken') }
+                        })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.success) {
+                                Swal.fire({
+                                    title: "Deleted!",
+                                    text: data.message,
+                                    icon: "success",
+                                    confirmButtonColor: "var(--clay-primary, #889063)"
+                                }).then(() => { window.location.href = document.referrer || '/'; });
+                            } else {
+                                Swal.fire("Error", data.message, "error");
+                            }
+                        })
+                        .catch(() => {
+                            Swal.fire("Server Error", "Could not delete document.", "error");
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

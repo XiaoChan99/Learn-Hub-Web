@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | LearnHubWeb</title>
+    
+    <link rel="stylesheet" href="{% static 'core/styles/_login.css' %}?100">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <a href="{% url 'landingPage' %}" class="back-home">
+        <i data-lucide="arrow-left"></i> Back to Home
+    </a>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            
+            <div class="auth-character">
+                <i data-lucide="log-in"></i>
+            </div>
+
+            <h2>Welcome Back</h2>
+            <p>Log in to access your study materials and dashboard.</p>
+
+            <form action="{% url 'LoginPage' %}" method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="django-messages error">
+                        {% for error in form.non_field_errors %}
+                            <p><i data-lucide="alert-circle"></i> {{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                <div class="clay-input-group">
+                    <label for="{{ form.username.id_for_label }}">Email Address</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <small class="field-error">{{ form.username.errors.0 }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="clay-input-group">
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    {{ form.password }}
+                    {% if form.password.errors %}
+                        <small class="field-error">{{ form.password.errors.0 }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="auth-actions">
+                    <button type="submit" class="btn-primary">Log In</button>
+                </div>
+            </form>
+
+            <div class="auth-links" style="justify-content: center; margin-top: 24px;">
+                <span style="color: var(--ink-muted);">Don't have an account?&nbsp;</span>
+                <a href="{% url 'RegistrationPage' %}">Sign Up Here</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <!-- SweetAlert2 Notification Handling -->
+    {% if messages %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            {% for message in messages %}
+                const isSuccess = "{{ message.tags }}" === "success";
+                const iconName = isSuccess ? "check-circle" : "alert-triangle";
+                
+                Swal.fire({
+                    title: isSuccess ? "Success!" : "Notice",
+                    html: `
+                        <div class="swal-lucide-wrapper">
+                            <i data-lucide="${iconName}"></i>
+                        </div>
+                        <div class="swal-text-content">{{ message|escapejs }}</div>
+                    `,
+                    showConfirmButton: true,
+                    confirmButtonText: 'Continue',
+                    customClass: {
+                        popup: 'clay-swal-popup',
+                        title: 'clay-swal-title',
+                        confirmButton: 'btn-primary clay-swal-btn'
+                    },
+                    buttonsStyling: false
+                }).then(() => {
+                    lucide.createIcons();
+                });
+                lucide.createIcons();
+            {% endfor %}
+        });
+    </script>
+    {% endif %}
+
+</body>
+</html>

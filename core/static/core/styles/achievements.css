@@ -1,0 +1,192 @@
+/* achievements.css */
+
+.level-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--clay-primary-soft);
+  color: var(--clay-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.challenge-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--clay-bg);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--clay-bg-alt);
+}
+
+.challenge-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: var(--clay-primary-soft);
+  color: var(--clay-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.challenge-icon.secondary {
+  background: rgba(207, 187, 153, 0.25);
+  color: var(--clay-secondary-dark);
+}
+
+.reward-tag {
+  background: var(--clay-primary-soft);
+  color: var(--clay-primary-dark);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.badge-item {
+  background: var(--clay-bg);
+  border: 1px solid var(--clay-bg-alt);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-item.locked {
+  opacity: 0.5;
+}
+
+.badge-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--clay-primary-soft);
+  color: var(--clay-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.badge-item.locked .badge-circle {
+  background: var(--clay-bg-alt);
+  color: var(--ink-muted);
+}
+
+.badge-item h4 {
+  font-size: 0.9rem;
+}
+
+.badge-item p {
+  font-size: 0.75rem;
+}
+
+.streak-days-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.streak-day {
+  flex: 1;
+  background: var(--clay-bg);
+  border: 1px solid var(--clay-bg-alt);
+  padding: 10px 0;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.streak-day.active {
+  background: var(--clay-primary-soft);
+  border-color: var(--clay-primary);
+  color: var(--clay-primary-dark);
+}
+
+.streak-day.active i {
+  color: var(--clay-primary-dark);
+  font-size: 0.85rem;
+}
+
+.reward-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.reward-modal-content {
+  background: var(--clay-surface);
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  max-width: 360px;
+  width: 90%;
+  box-shadow: 0 10px 25px var(--shadow-dark-strong);
+}
+
+@media (max-width: 768px) {
+  .badges-grid { grid-template-columns: 1fr; }
+}
+/* Skeleton Shimmer Loading Effect */
+.skeleton {
+  background: linear-gradient(90deg, #e0e0e0 25%, #f5f5f5 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+  border-radius: var(--radius-sm, 8px);
+  color: transparent !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+.skeleton * {
+  visibility: hidden !important;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Lucide Icon Standard Sizing */
+.lucide-icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.2;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.lucide-lg {
+  width: 28px;
+  height: 28px;
+}

@@ -1,0 +1,336 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | LearnHubWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+</head>
+<body>
+
+    <div class="dashboard-layout" id="dashboard-wrapper">
+        <!-- Sidebar -->
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            <!-- Header -->
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                
+                <!-- ================= SKELETON LOADING VIEW ================= -->
+                <div class="dashboard-skeleton-view">
+                    <section class="welcome-panel clay-raised">
+                        <div class="skeleton skeleton-text-title"></div>
+                        <div class="skeleton skeleton-text-sub"></div>
+                    </section>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-col-left">
+                            <div class="card-grid-row">
+                                <div class="clay-raised widget-card">
+                                    <div class="skeleton skeleton-icon"></div>
+                                    <div class="widget-info" style="flex:1;">
+                                        <div class="skeleton skeleton-line" style="width: 40%;"></div>
+                                        <div class="skeleton skeleton-line" style="width: 70%; height: 20px;"></div>
+                                    </div>
+                                </div>
+                                <div class="clay-raised widget-card">
+                                    <div class="skeleton skeleton-icon"></div>
+                                    <div class="widget-info" style="flex:1;">
+                                        <div class="skeleton skeleton-line" style="width: 40%;"></div>
+                                        <div class="skeleton skeleton-line" style="width: 70%; height: 20px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="clay-raised widget-box">
+                                <div class="skeleton skeleton-line" style="width: 30%; height: 20px;"></div>
+                                <div class="skeleton skeleton-box" style="height: 12px; margin: 16px 0;"></div>
+                                <div class="skeleton skeleton-line" style="width: 60%;"></div>
+                            </div>
+
+                            <div class="clay-raised widget-box">
+                                <div class="skeleton skeleton-line" style="width: 30%; height: 20px; margin-bottom: 16px;"></div>
+                                <div class="progress-stats-row">
+                                    <div class="skeleton skeleton-box" style="height: 60px;"></div>
+                                    <div class="skeleton skeleton-box" style="height: 60px;"></div>
+                                    <div class="skeleton skeleton-box" style="height: 60px;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-col-right">
+                            <div class="clay-raised widget-box">
+                                <div class="skeleton skeleton-line" style="width: 40%; height: 20px; margin-bottom: 16px;"></div>
+                                <div class="quick-actions-grid">
+                                    <div class="skeleton skeleton-box" style="height: 70px;"></div>
+                                    <div class="skeleton skeleton-box" style="height: 70px;"></div>
+                                    <div class="skeleton skeleton-box" style="height: 70px;"></div>
+                                    <div class="skeleton skeleton-box" style="height: 70px;"></div>
+                                </div>
+                            </div>
+                            <div class="clay-raised widget-box">
+                                <div class="skeleton skeleton-line" style="width: 40%; height: 20px; margin-bottom: 16px;"></div>
+                                <div class="skeleton skeleton-line" style="height: 40px; margin-bottom: 10px;"></div>
+                                <div class="skeleton skeleton-line" style="height: 40px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= ACTUAL CONTENT VIEW ================= -->
+                <div class="dashboard-actual-content">
+                    <section class="welcome-panel clay-raised">
+                        <div class="welcome-text">
+                            <span class="eyebrow">Dashboard Overview</span>
+                            <h2>Welcome back, {% if request.user.get_full_name %}{{ request.user.get_full_name }}{% else %}{{ request.user.first_name|default:"Scholar" }}{% endif %}! 👋</h2>
+                            <p>Ready to level up your learning goals today? Check your streak and continue studying.</p>
+                        </div>
+                    </section>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-col-left">
+                            <div class="card-grid-row">
+                                <div class="clay-raised widget-card">
+                                    <div class="widget-icon"><i data-lucide="flame"></i></div>
+                                    <div class="widget-info">
+                                        <span class="widget-title">Study Streak</span>
+                                        <h3>{{ study_streak }} Days</h3>
+                                    </div>
+                                </div>
+                                <div class="clay-raised widget-card">
+                                    <div class="widget-icon secondary"><i data-lucide="zap"></i></div>
+                                    <div class="widget-info">
+                                        <span class="widget-title">XP & Level</span>
+                                        <h3>Level {{ user_level }} ({{ user_xp }} XP)</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Current Global Leaderboard Rank Card -->
+                            <div class="clay-raised widget-card" style="border-left: 4px solid var(--clay-secondary-dark, #B59D77); margin-top: 16px;">
+                                <div class="widget-icon secondary"><i data-lucide="trophy"></i></div>
+                                <div class="widget-info">
+                                    <span class="widget-title">Global Leaderboard Rank</span>
+                                    <h3>#{{ user_rank }} <span style="font-size: 0.85rem; color: var(--ink-muted); font-weight: normal;">of {{ total_users }} Scholars</span></h3>
+                                </div>
+                            </div>
+
+                            <div class="clay-raised widget-box">
+                                <div class="box-header">
+                                    <h3>Daily Study Goal</h3>
+                                    <span>{{ daily_goal_percent }}% Completed</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" style="width: {{ daily_goal_percent }}%;"></div>
+                                </div>
+                                <p class="goal-subtext">Keep pushing to reach your target!</p>
+                            </div>
+
+                            <div class="clay-raised widget-box">
+                                <div class="box-header">
+                                    <h3>Study Progress</h3>
+                                    <a href="{% url 'AnalyticsPage' %}" class="view-all">Details</a>
+                                </div>
+                                <div class="progress-stats-row">
+                                    <div class="stat-box">
+                                        <span class="stat-number">{{ modules_done }}</span>
+                                        <span class="stat-label">Modules Done</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-number">{{ avg_score }}%</span>
+                                        <span class="stat-label">Avg. Score</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-number">{{ total_time_hours }}h</span>
+                                        <span class="stat-label">Total Time</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="clay-raised widget-box">
+                                <div class="box-header">
+                                    <h3>Continue Studying</h3>
+                                    {% if latest_note %}
+                                        <a href="#" class="view-all">Resume</a>
+                                    {% endif %}
+                                </div>
+                                <div class="continue-card">
+                                    <div class="continue-icon"><i data-lucide="book-open"></i></div>
+                                    <div class="continue-details">
+                                        {% if latest_note %}
+                                            <h4>{{ latest_note.filename }}</h4>
+                                            <p>Uploaded {{ latest_note.uploaded_at|timesince }} ago</p>
+                                        {% else %}
+                                            <h4>No Study Material Yet</h4>
+                                            <p>Upload a note to begin learning</p>
+                                        {% endif %}
+                                    </div>
+                                    <button class="btn-primary btn-sm">Resume</button>
+                                </div>
+                            </div>
+
+                            <!-- AI Recommendations Widget -->
+                            <div class="clay-raised widget-box" style="border-left: 4px solid var(--clay-primary, #6366f1);">
+                                <div class="box-header">
+                                    <h3 style="display: flex; align-items: center; gap: 6px;">
+                                        <i data-lucide="sparkles" style="color: var(--clay-primary, #6366f1);"></i> 
+                                        Recommended for You Today
+                                    </h3>
+                                    <span class="badge-pill" style="background: var(--clay-primary-soft, rgba(99, 102, 241, 0.1)); color: var(--clay-primary, #6366f1); font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; font-weight: 600;">AI Curated</span>
+                                </div>
+                                <p style="font-size: 0.85rem; color: var(--ink-muted, #64748b); margin-bottom: 14px;">Based on your recent quiz scores, here is what you should review next to boost your weaknesses:</p>
+                                
+                                <div class="continue-card" style="background: var(--clay-bg, #f8fafc); border: 1px solid var(--clay-bg-alt, #e2e8f0); margin-bottom: 10px; padding: 12px; border-radius: 8px; display: flex; align-items: center; gap: 12px;">
+                                    <div class="continue-icon" style="background: rgba(229, 83, 83, 0.1); color: #e55353; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><i data-lucide="brain"></i></div>
+                                    <div class="continue-details" style="flex: 1;">
+                                        <h4 style="font-size: 0.9rem; font-weight: 600; margin-bottom: 2px;">Neural Networks Gradient Descent</h4>
+                                        <p style="font-size: 0.78rem; color: var(--ink-muted, #64748b); margin: 0;">Targeted flashcard review • 10 mins</p>
+                                    </div>
+                                    <a href="#" class="btn-primary btn-sm" style="text-decoration: none; padding: 6px 12px; font-size: 0.8rem;">Start</a>
+                                </div>
+
+                                <div class="continue-card" style="background: var(--clay-bg, #f8fafc); border: 1px solid var(--clay-bg-alt, #e2e8f0); padding: 12px; border-radius: 8px; display: flex; align-items: center; gap: 12px;">
+                                    <div class="continue-icon" style="background: rgba(19, 115, 51, 0.1); color: #137333; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><i data-lucide="git-branch"></i></div>
+                                    <div class="continue-details" style="flex: 1;">
+                                        <h4 style="font-size: 0.9rem; font-weight: 600; margin-bottom: 2px;">B-Tree Index Splitting Practice</h4>
+                                        <p style="font-size: 0.78rem; color: var(--ink-muted, #64748b); margin: 0;">Quick quiz • 5 questions</p>
+                                    </div>
+                                    <a href="#" class="btn-primary btn-sm" style="text-decoration: none; padding: 6px 12px; font-size: 0.8rem;">Practice</a>
+                                </div>
+                            </div>
+
+                            <div class="clay-raised widget-box">
+                                <div class="box-header">
+                                    <h3>AI Generated Summaries</h3>
+                                </div>
+                                <ul class="material-list">
+                                    {% for summary in ai_summaries %}
+                                        <li>
+                                            <i data-lucide="file-text"></i>
+                                            <div>
+                                                <h4>{{ summary.note.filename }}</h4>
+                                                <span>AI Summary • {{ summary.generated_at|timesince }} ago</span>
+                                            </div>
+                                        </li>
+                                    {% empty %}
+                                        <li>
+                                            <i data-lucide="info"></i>
+                                            <div>
+                                                <h4>No AI Summaries generated yet</h4>
+                                                <span>Upload notes to create automated summaries</span>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-col-right">
+                            <div class="clay-raised widget-box">
+                                <div class="box-header">
+                                    <h3>Quick Actions</h3>
+                                </div>
+                                <div class="quick-actions-grid">
+                                    <a href="#" class="action-btn"><i data-lucide="upload"></i> Upload Notes</a>
+                                    <a href="#" class="action-btn"><i data-lucide="bot"></i> Ask AI Tutor</a>
+                                    <a href="#" class="action-btn"><i data-lucide="file-signature"></i> Take Quiz</a>
+                                    <a href="{% url 'AnalyticsPage' %}" class="action-btn"><i data-lucide="line-chart"></i> Analytics</a>
+                                </div>
+                            </div>
+
+                            <div class="clay-raised widget-box">
+                                <div class="box-header">
+                                    <h3>Notifications</h3>
+                                    <span class="badge-count">2</span>
+                                </div>
+                                <ul class="notification-list">
+                                    <li>
+                                        <i data-lucide="alert-circle" style="color: var(--clay-primary);"></i>
+                                        <div>
+                                            <p>Your AI summary for Physics is ready.</p>
+                                            <span>10 mins ago</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i data-lucide="award" style="color: var(--clay-secondary-dark);"></i>
+                                        <div>
+                                            <p>You unlocked the 5-day streak badge!</p>
+                                            <span>2 hours ago</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="clay-raised widget-box">
+                                <div class="box-header">
+                                    <h3>Recent Uploads</h3>
+                                </div>
+                                <ul class="simple-list">
+                                    {% for note in recent_uploads %}
+                                        <li>
+                                            <span>{{ note.filename|truncatechars:20 }}</span> 
+                                            <span class="tag">{{ note.file_format|upper }}</span>
+                                        </li>
+                                    {% empty %}
+                                        <li><span>No uploads yet</span></li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+
+                            <div class="clay-raised widget-box">
+                                <div class="box-header">
+                                    <h3>Recent Scores</h3>
+                                </div>
+                                <ul class="simple-list">
+                                    {% for session in recent_sessions %}
+                                        <li>
+                                            <span>{{ session.get_mode_display }}</span> 
+                                            <strong class="score-green">{{ session.score }}%</strong>
+                                        </li>
+                                    {% empty %}
+                                        <li><span>No completed quizzes</span></li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+ <!-- Footer Layout Component -->
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <!-- Toggle Skeleton Screen Script & Initialize Lucide Icons -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render Lucide Icons safely
+            if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+
+            // Smooth skeleton transition
+            setTimeout(() => {
+                const wrapper = document.getElementById('dashboard-wrapper');
+                if (wrapper) {
+                    wrapper.classList.add('content-loaded');
+                }
+            }, 500);
+        });
+    </script>
+
+</body>
+</html>

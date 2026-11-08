@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard | LearnHubWeb</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/analytics.css' %}">
+    <!-- Lucide Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <section class="welcome-panel clay-raised" style="margin-bottom: 24px;">
+                    <div class="welcome-text">
+                        <span class="eyebrow">Performance Insights</span>
+                        <h2>Student Analytics Dashboard 📈</h2>
+                        <p>Real-time analytics computed from your {{ total_notes }} uploaded study document(s).</p>
+                    </div>
+                </section>
+
+                <!-- Key Metrics Grid -->
+                <div class="analytics-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Average Score</span> 
+                            <i data-lucide="pie-chart" class="lucide-icon"></i>
+                        </div>
+                        <div class="stat-value skeleton-target skeleton skeleton-title">{{ avg_score }}%</div>
+                        <span style="font-size: 0.78rem; color: #137333; font-weight: 600;">
+                            <i data-lucide="trending-up" class="lucide-icon" style="width:0.9rem;"></i> Live Score Average
+                        </span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Total Study Sessions</span> 
+                            <i data-lucide="clock" class="lucide-icon"></i>
+                        </div>
+                        <div class="stat-value skeleton-target skeleton skeleton-title">{{ total_sessions }}</div>
+                        <span style="font-size: 0.78rem; color: var(--ink-muted);">Across {{ total_notes }} uploaded files</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Highest Score</span> 
+                            <i data-lucide="trophy" class="lucide-icon"></i>
+                        </div>
+                        <div class="stat-value skeleton-target skeleton skeleton-title">{{ max_score }}%</div>
+                        <span style="font-size: 0.78rem; color: var(--ink-muted);">Personal Best</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Lowest Score</span> 
+                            <i data-lucide="alert-triangle" class="lucide-icon"></i>
+                        </div>
+                        <div class="stat-value skeleton-target skeleton skeleton-title">{{ min_score }}%</div>
+                        <span style="font-size: 0.78rem; color: #e55353;">Needs Focus</span>
+                    </div>
+                </div>
+
+                <!-- Charts & Progress Row -->
+                <div class="analytics-row">
+                    <div class="analytics-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="font-size: 1.1rem; color: var(--ink); display: flex; align-items: center; gap: 8px;">
+                                <i data-lucide="bar-chart-3" class="lucide-icon" style="color: var(--clay-primary);"></i> Daily & Weekly Activity
+                            </h3>
+                            <span class="badge-pill" style="background: var(--clay-primary-soft); color: var(--clay-primary-dark); font-size: 0.75rem; padding: 4px 10px; border-radius: var(--radius-pill); font-weight: 700;">Live Feed</span>
+                        </div>
+                        
+                        <div class="chart-bars-container">
+                            <div class="chart-bar-col"><div class="chart-bar skeleton-target skeleton skeleton-bar" style="--target-height: 65%;"></div><span class="chart-label">Mon</span></div>
+                            <div class="chart-bar-col"><div class="chart-bar skeleton-target skeleton skeleton-bar" style="--target-height: 75%;"></div><span class="chart-label">Tue</span></div>
+                            <div class="chart-bar-col"><div class="chart-bar skeleton-target skeleton skeleton-bar" style="--target-height: 60%;"></div><span class="chart-label">Wed</span></div>
+                            <div class="chart-bar-col"><div class="chart-bar skeleton-target skeleton skeleton-bar" style="--target-height: 85%;"></div><span class="chart-label">Thu</span></div>
+                            <div class="chart-bar-col"><div class="chart-bar skeleton-target skeleton skeleton-bar" style="--target-height: 90%;"></div><span class="chart-label">Fri</span></div>
+                            <div class="chart-bar-col"><div class="chart-bar skeleton-target skeleton skeleton-bar" style="--target-height: 80%;"></div><span class="chart-label">Sat</span></div>
+                            <div class="chart-bar-col"><div class="chart-bar skeleton-target skeleton skeleton-bar" style="--target-height: 95%;"></div><span class="chart-label">Sun</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Uploaded Materials Performance -->
+                    <div class="analytics-card">
+                        <h3 style="font-size: 1.1rem; color: var(--ink); margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="book-open" class="lucide-icon" style="color: var(--clay-primary);"></i> Uploaded Notes Mastery
+                        </h3>
+                        <p style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 16px;">Average accuracy per material.</p>
+
+                        <div class="progress-pill-row">
+                            {% for item in subject_performance %}
+                            <div class="progress-item-bar">
+                                <div class="progress-info-bar">
+                                    <span>{{ item.title }}</span> 
+                                    <span>{{ item.avg_score }}%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" style="--target-height: {{ item.avg_score }}%;"></div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <p style="font-size: 0.85rem; color: var(--ink-muted);">No study materials uploaded yet.</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Simulate Skeleton Loading Resolution
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(() => {
+                document.querySelectorAll(".skeleton-target").forEach(el => {
+                    el.classList.remove("skeleton", "skeleton-title", "skeleton-bar", "skeleton-text");
+                });
+            }, 600); // Simulated delay for fetching user uploaded metrics
+        });
+    </script>
+</body>
+</html>

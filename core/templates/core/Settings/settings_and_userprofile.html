@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile & Settings | LearnHubWeb</title>
+    <!-- Lucide Icons CDN -->
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/settings.css' %}">
+</head>
+<body>
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <div class="settings-container">
+                    
+                    <!-- Page Header -->
+                    <div class="settings-header">
+                        <h2><i data-lucide="settings"></i> User Profile & Settings</h2>
+                        <p>Manage your account preferences, profile details, security credentials, and system configurations.</p>
+                    </div>
+
+                    <!-- Main Settings Cards Menu List -->
+                    <div class="settings-cards-list">
+                        
+                        <!-- 1. Profile & Account -->
+                        <a href="{% url 'SettingsProfilePage' %}" class="settings-card-item">
+                            <div class="settings-card-icon">
+                                <i data-lucide="user"></i>
+                            </div>
+                            <div class="settings-card-info">
+                                <h3>Profile & Account</h3>
+                                <p>Avatar, names, email, and personal information.</p>
+                            </div>
+                            <div class="settings-card-arrow">
+                                <i data-lucide="chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 2. Security -->
+                        <a href="{% url 'SettingsSecurityPage' %}" class="settings-card-item">
+                            <div class="settings-card-icon">
+                                <i data-lucide="shield-check"></i>
+                            </div>
+                            <div class="settings-card-info">
+                                <h3>Security</h3>
+                                <p>Passwords, 2FA, and active login sessions.</p>
+                            </div>
+                            <div class="settings-card-arrow">
+                                <i data-lucide="chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 3. Notifications -->
+                        <a href="{% url 'SettingsNotificationPage' %}" class="settings-card-item">
+                            <div class="settings-card-icon">
+                                <i data-lucide="bell"></i>
+                            </div>
+                            <div class="settings-card-info">
+                                <h3>Notifications</h3>
+                                <p>Study reminders, quiz alerts, and email notifications.</p>
+                            </div>
+                            <div class="settings-card-arrow">
+                                <i data-lucide="chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 4. Appearance -->
+                        <a href="{% url 'SettingsAppearancePage' %}" class="settings-card-item">
+                            <div class="settings-card-icon">
+                                <i data-lucide="palette"></i>
+                            </div>
+                            <div class="settings-card-info">
+                                <h3>Appearance</h3>
+                                <p>Dark mode theme and interface customization.</p>
+                            </div>
+                            <div class="settings-card-arrow">
+                                <i data-lucide="chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 5. Language -->
+                        <a href="{% url 'SettingsLanguagePage' %}" class="settings-card-item">
+                            <div class="settings-card-icon">
+                                <i data-lucide="languages"></i>
+                            </div>
+                            <div class="settings-card-info">
+                                <h3>Language</h3>
+                                <p>Select your system language and regional formats.</p>
+                            </div>
+                            <div class="settings-card-arrow">
+                                <i data-lucide="chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 6. Privacy -->
+                        <a href="{% url 'SettingsPrivacyPage' %}" class="settings-card-item">
+                            <div class="settings-card-icon">
+                                <i data-lucide="lock"></i>
+                            </div>
+                            <div class="settings-card-info">
+                                <h3>Privacy</h3>
+                                <p>Leaderboard visibility, telemetry, and account deletion.</p>
+                            </div>
+                            <div class="settings-card-arrow">
+                                <i data-lucide="chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 7. Rate Us & Feedback -->
+                        <a href="{% url 'SettingsRateUsPage' %}" class="settings-card-item">
+                            <div class="settings-card-icon">
+                                <i data-lucide="star"></i>
+                            </div>
+                            <div class="settings-card-info">
+                                <h3>Rate Us & Feedback</h3>
+                                <p>Rate your learning experience and share your feedback.</p>
+                            </div>
+                            <div class="settings-card-arrow">
+                                <i data-lucide="chevron-right"></i>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>

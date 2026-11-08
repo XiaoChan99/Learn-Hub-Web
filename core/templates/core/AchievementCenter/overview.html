@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamification Hub | Overview & Level Progression</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/achievements.css' %}">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <section class="welcome-panel clay-raised skeleton-target skeleton" style="margin-bottom: 24px;">
+                    <div class="welcome-text">
+                        <span class="eyebrow">Gamification Hub</span>
+                        <h2>Overview & Level Progression <i data-lucide="trophy"></i></h2>
+                        <p>Track your score-based scholar level, level progression, and earn milestone rewards!</p>
+                    </div>
+                </section>
+
+                <!-- XP and Level Overview Bar -->
+                <div class="clay-raised level-progress-banner skeleton-target skeleton" style="margin-bottom: 24px; padding: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; gap: 14px;">
+                            <div class="level-icon-badge"><i data-lucide="zap" class="lucide-lg"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.2rem;">Level {{ user_level }} Scholar</h3>
+                                <span style="font-size: 0.82rem; color: var(--ink-muted);">
+                                    {{ current_level_xp }} / {{ next_level_xp }} Level XP (Total Earned: {{ current_xp }} XP from {{ total_score }} pts)
+                                </span>
+                            </div>
+                        </div>
+                        <button class="btn-primary" id="claimRewardBtn" {% if not reward_ready %}disabled style="opacity: 0.6; cursor: not-allowed;"{% endif %}>
+                            <i data-lucide="gift"></i> {% if reward_ready %}Claim Reward!{% else %}Locked{% endif %}
+                        </button>
+                    </div>
+                    <div class="progress-bar-container" style="height: 12px; margin-bottom: 0;">
+                        <div class="progress-bar-fill" style="width: {{ xp_percentage }}%;"></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-col-left">
+                        <div class="clay-raised widget-box skeleton-target skeleton">
+                            <div class="box-header">
+                                <h3><i data-lucide="line-chart" style="color: var(--clay-primary);"></i> Score Metrics</h3>
+                            </div>
+                            <ul class="simple-list">
+                                <li><span>Total Accumulated Score Points</span> <strong>{{ total_score }} Pts</strong></li>
+                                <li><span>Conversion Ratio</span> <strong>1 Pt = 10 XP</strong></li>
+                                <li><span>Total Earned Experience</span> <strong class="score-green">{{ current_xp }} XP</strong></li>
+                                <li><span>Level Target</span> <strong>500 XP / Level</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-col-right">
+                        <div class="clay-raised widget-box skeleton-target skeleton">
+                            <div class="box-header">
+                                <h3><i data-lucide="flag" style="color: var(--clay-primary);"></i> Quick Status</h3>
+                            </div>
+                            <ul class="simple-list">
+                                <li><span>Current Level</span> <span class="tag">Level {{ user_level }}</span></li>
+                                <li><span>Completed Quizzes</span> <strong>{{ study_streak }} Sessions</strong></li>
+                                <li><span>Level Milestone Progress</span> <strong class="score-green">{{ xp_percentage }}%</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            setTimeout(function() {
+                document.querySelectorAll('.skeleton-target').forEach(el => el.classList.remove('skeleton'));
+            }, 300);
+        });
+    </script>
+</body>
+</html>

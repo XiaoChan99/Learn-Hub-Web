@@ -1,0 +1,322 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Now & Assessment Module | LearnHubWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- SweetAlert2 CSS & JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    
+    <!-- Lucide Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard-study.css' %}?100">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <section class="welcome-panel clay-raised" style="margin-bottom: 24px;">
+                    <div class="welcome-text">
+                        <span class="eyebrow">Assessment & Testing Engine</span>
+                        <h2>Study Now & Interactive Quiz ✍️</h2>
+                        <p>Configure your test parameters from uploaded notes, choose standard quizzes or AI flashcards, and test your comprehension.</p>
+                    </div>
+                </section>
+
+                <div class="study-container">
+                    
+                    <!-- STEP 1: CONFIGURATION SETUP CARD -->
+                    <div id="setup-card" class="quiz-setup-card">
+                        <h3 style="margin-bottom: 20px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="sliders" style="color: var(--clay-primary);"></i> Assessment Configuration
+                        </h3>
+                        
+                        <!-- File Selection Dropdown -->
+                        <div style="margin-bottom: 16px;">
+                            <div class="clay-input-group">
+                                <label for="file-select">Select Uploaded File</label>
+                                <!-- Native Select (hidden, populated dynamically via context) -->
+                                <select id="file-select" class="clay-input" style="display: none;">
+                                    <option value="">-- Choose Uploaded Notes --</option>
+                                    {% for note in user_notes %}
+                                        <option value="{{ note.id }}">{{ note.filename }}</option>
+                                    {% endfor %}
+                                </select>
+
+                                <!-- Custom UI Dropdown with Lucide Icons -->
+                                <div id="custom-file-dropdown" class="custom-dropdown">
+                                    <button type="button" class="custom-dropdown-trigger">
+                                        <span class="dropdown-trigger-left">
+                                            <i data-lucide="file-text" class="dropdown-icon"></i>
+                                            <span id="selected-file-label">-- Choose Uploaded Notes --</span>
+                                        </span>
+                                        <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+                                    </button>
+                                    <div class="custom-dropdown-menu">
+                                        <div class="dropdown-item active" data-value="">
+                                            <i data-lucide="file-text" class="item-icon"></i>
+                                            <span>-- Choose Uploaded Notes --</span>
+                                        </div>
+                                        {% for note in user_notes %}
+                                            <div class="dropdown-item" data-value="{{ note.id }}">
+                                                {% if note.file_format|lower == 'pdf' %}
+                                                    <i data-lucide="file-type-2" class="item-icon"></i>
+                                                {% elif note.file_format|lower == 'pptx' %}
+                                                    <i data-lucide="presentation" class="item-icon"></i>
+                                                {% else %}
+                                                    <i data-lucide="file-text" class="item-icon"></i>
+                                                {% endif %}
+                                                <span>{{ note.filename }}</span>
+                                            </div>
+                                        {% empty %}
+                                            <div class="dropdown-item disabled" style="color: var(--ink-muted); cursor: not-allowed; opacity: 0.7;">
+                                                <i data-lucide="alert-circle" class="item-icon"></i>
+                                                <span>No uploaded notes found. Upload files first!</span>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Difficulty and Questions Count Dropdowns -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                            <!-- Difficulty Dropdown -->
+                            <div class="clay-input-group">
+                                <label for="difficulty-select">Choose Difficulty</label>
+                                <select id="difficulty-select" class="clay-input" style="display: none;">
+                                    <option value="beginner">Beginner / Foundational</option>
+                                    <option value="intermediate" selected>Intermediate Application</option>
+                                    <option value="advanced">Advanced Expert</option>
+                                </select>
+
+                                <div id="custom-difficulty-dropdown" class="custom-dropdown">
+                                    <button type="button" class="custom-dropdown-trigger">
+                                        <span class="dropdown-trigger-left">
+                                            <i data-lucide="gauge" class="dropdown-icon"></i>
+                                            <span id="selected-difficulty-label">Intermediate Application</span>
+                                        </span>
+                                        <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+                                    </button>
+                                    <div class="custom-dropdown-menu">
+                                        <div class="dropdown-item" data-value="beginner">
+                                            <i data-lucide="sprout" class="item-icon"></i>
+                                            <span>Beginner / Foundational</span>
+                                        </div>
+                                        <div class="dropdown-item active" data-value="intermediate">
+                                            <i data-lucide="zap" class="item-icon"></i>
+                                            <span>Intermediate Application</span>
+                                        </div>
+                                        <div class="dropdown-item" data-value="advanced">
+                                            <i data-lucide="flame" class="item-icon"></i>
+                                            <span>Advanced Expert</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Items Count Dropdown -->
+                            <div class="clay-input-group">
+                                <label for="questions-count">Number of Items</label>
+                                <select id="questions-count" class="clay-input" style="display: none;">
+                                    <option value="5">5 Items (Quick Check)</option>
+                                    <option value="10" selected>10 Items (Standard)</option>
+                                    <option value="20">20 Items (Deep Review)</option>
+                                </select>
+
+                                <div id="custom-count-dropdown" class="custom-dropdown">
+                                    <button type="button" class="custom-dropdown-trigger">
+                                        <span class="dropdown-trigger-left">
+                                            <i data-lucide="list-ordered" class="dropdown-icon"></i>
+                                            <span id="selected-count-label">10 Items (Standard)</span>
+                                        </span>
+                                        <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+                                    </button>
+                                    <div class="custom-dropdown-menu">
+                                        <div class="dropdown-item" data-value="5">
+                                            <i data-lucide="clock-3" class="item-icon"></i>
+                                            <span>5 Items (Quick Check)</span>
+                                        </div>
+                                        <div class="dropdown-item active" data-value="10">
+                                            <i data-lucide="check-circle-2" class="item-icon"></i>
+                                            <span>10 Items (Standard)</span>
+                                        </div>
+                                        <div class="dropdown-item" data-value="20">
+                                            <i data-lucide="layers" class="item-icon"></i>
+                                            <span>20 Items (Deep Review)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Mode Dropdown -->
+                        <div class="clay-input-group" style="margin-bottom: 24px;">
+                            <label for="quiz-mode">Select Quiz / Study Mode</label>
+                            <select id="quiz-mode" class="clay-input" style="display: none;">
+                                <option value="mixed">Mixed Quiz Mode (Multiple Choice, True/False, Fill-in-Blank)</option>
+                                <option value="mcq">Multiple Choice Only</option>
+                                <option value="identification">Identification & Fill in the Blanks</option>
+                                <option value="truefalse">True / False Challenge</option>
+                                <option value="flashcards">AI Flashcard Generator & Flip Deck (Practice/Review Mode)</option>
+                            </select>
+
+                            <div id="custom-mode-dropdown" class="custom-dropdown">
+                                <button type="button" class="custom-dropdown-trigger">
+                                    <span class="dropdown-trigger-left">
+                                        <i data-lucide="brain-circuit" class="dropdown-icon"></i>
+                                        <span id="selected-mode-label">Mixed Quiz Mode (Multiple Choice, True/False, Fill-in-Blank)</span>
+                                    </span>
+                                    <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+                                </button>
+                                <div class="custom-dropdown-menu">
+                                    <div class="dropdown-header">Standard Assessment Quizzes</div>
+                                    <div class="dropdown-item active" data-value="mixed">
+                                        <i data-lucide="shuffle" class="item-icon"></i>
+                                        <span>Mixed Quiz Mode (Multiple Choice, True/False, Fill-in-Blank)</span>
+                                    </div>
+                                    <div class="dropdown-item" data-value="mcq">
+                                        <i data-lucide="check-square" class="item-icon"></i>
+                                        <span>Multiple Choice Only</span>
+                                    </div>
+                                    <div class="dropdown-item" data-value="identification">
+                                        <i data-lucide="text-cursor-input" class="item-icon"></i>
+                                        <span>Identification & Fill in the Blanks</span>
+                                    </div>
+                                    <div class="dropdown-item" data-value="truefalse">
+                                        <i data-lucide="help-circle" class="item-icon"></i>
+                                        <span>True / False Challenge</span>
+                                    </div>
+
+                                    <div class="dropdown-header">AI Flashcard Module</div>
+                                    <div class="dropdown-item" data-value="flashcards">
+                                        <i data-lucide="sparkles" class="item-icon" style="color: var(--clay-primary);"></i>
+                                        <span>AI Flashcard Generator & Flip Deck</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" id="start-quiz-btn" class="btn-primary" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px;">
+                            <i data-lucide="play" style="width: 18px; height: 18px;"></i> Launch Study Session (60 Min Timer)
+                        </button>
+                    </div>
+
+
+
+                   <!-- STEP 2A: ACTIVE STANDARD QUIZ SESSION CARD (Hidden) -->
+                    <div id="active-quiz-card" class="quiz-active-card" style="display: none;">
+                        <div class="quiz-header-bar">
+                            <div class="question-tracker">Question <span id="current-q-num">1</span> of 10</div>
+                            <div class="timer-badge" style="display: flex; align-items: center; gap: 6px;">
+                                <i data-lucide="clock" style="width: 16px; height: 16px;"></i> <span id="timer-display">60:00</span>
+                            </div>
+                            <button type="button" id="bookmark-btn" class="clay-btn" style="background: var(--clay-bg); border: 1px solid var(--clay-bg-alt); padding: 6px 12px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                                <i data-lucide="bookmark" id="bookmark-icon" style="width: 16px; height: 16px;"></i> Bookmark
+                            </button>
+                        </div>
+ 
+                        <div class="question-box">
+                            <span style="font-size: 0.75rem; font-weight: 700; color: var(--clay-primary); text-transform: uppercase; letter-spacing: 0.5px;" id="question-type-badge">Multiple Choice</span>
+                            <h4 id="question-text" class="question-title">Loading question content...</h4>
+                            
+                            <div id="options-container" class="options-grid"></div>
+                        </div>
+ 
+                        <div class="quiz-nav-actions">
+                            <button type="button" id="skip-btn" class="btn-secondary" style="background: transparent; border: 1px solid var(--clay-bg-alt); color: var(--ink-muted); padding: 10px 18px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer;">
+                                Skip Question
+                            </button>
+                            <button type="button" id="next-btn" class="btn-primary" style="display: flex; align-items: center; gap: 6px;">
+                                <span>Next Question</span> <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                            </button>
+                        </div>
+                    </div>
+<!-- STEP 2B: FLASHCARD DECK MODULE CARD (Hidden) -->
+                    <div id="active-flashcard-card" class="quiz-active-card" style="display: none;">
+                        <div class="quiz-header-bar">
+                            <div class="question-tracker" style="display: flex; align-items: center; gap: 6px;">
+                                <i data-lucide="zap" style="color: var(--clay-primary); width: 18px; height: 18px;"></i> AI Flashcard Deck (<span id="fc-current-num">1</span>/<span id="fc-total-num">4</span>)
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button type="button" id="fc-shuffle-btn" class="clay-btn" style="background: var(--clay-bg); border: 1px solid var(--clay-bg-alt); padding: 6px 12px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 6px;" title="Shuffle Flashcards">
+                                    <i data-lucide="shuffle" style="width: 16px; height: 16px;"></i> Shuffle
+                                </button>
+                                <button type="button" id="fc-favorite-btn" class="clay-btn" style="background: var(--clay-bg); border: 1px solid var(--clay-bg-alt); padding: 6px 12px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 6px;" title="Favorite Card">
+                                    <i data-lucide="star" id="fc-star-icon" style="width: 16px; height: 16px;"></i> Favorite
+                                </button>
+                            </div>
+                        </div>
+ 
+<!-- Flip Card Box -->
+                        <div id="flashcard-element" style="perspective: 1000px; width: 100%; height: 260px; cursor: pointer; margin-bottom: 24px;">
+                            <div id="flashcard-inner" style="position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; background: var(--clay-bg); border: 1px solid var(--clay-bg-alt); border-radius: var(--radius-md); box-shadow: 0 4px 12px var(--shadow-dark); display: flex; align-items: center; justify-content: center; padding: 24px;">
+                                <div id="fc-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px;">
+                                    <span style="font-size: 0.75rem; font-weight: 700; color: var(--clay-primary); text-transform: uppercase; margin-bottom: 12px;">Concept Prompt (Click to Flip)</span>
+                                    <h3 id="fc-front-text" style="font-size: 1.25rem; color: var(--ink); line-height: 1.4;">Front text goes here</h3>
+                                </div>
+                                <div id="fc-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: var(--clay-primary-soft);">
+                                    <span style="font-size: 0.75rem; font-weight: 700; color: var(--clay-primary-dark); text-transform: uppercase; margin-bottom: 12px;">AI Explanation / Answer</span>
+                                    <p id="fc-back-text" style="font-size: 1rem; color: var(--clay-primary-dark); line-height: 1.5; font-weight: 600;">Back text goes here</p>
+                                </div>
+                            </div>
+                        </div>
+ 
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <button type="button" id="fc-prev-btn" class="btn-secondary" style="background: transparent; border: 1px solid var(--clay-bg-alt); color: var(--ink); padding: 10px 18px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                                <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Previous Card
+                            </button>
+                            <span id="fc-mode-indicator" style="font-size: 0.85rem; font-weight: 600; color: var(--ink-muted);">Mode: Practice & Flip</span>
+                            <button type="button" id="fc-next-btn" class="btn-primary" style="display: flex; align-items: center; gap: 6px;">
+                                Next Card <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                            </button>
+                        </div>
+                    </div>
+ 
+                    <!-- STEP 3: RESULTS SUMMARY CARD (Hidden) -->
+                    <div id="results-card" class="quiz-results-card" style="display: none;">
+                        <div style="text-align: center; margin-bottom: 30px;">
+                            <div style="width: 80px; height: 80px; background: rgba(19, 115, 51, 0.12); color: #137333; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 16px auto;">
+                                <i data-lucide="trophy" style="width: 40px; height: 40px;"></i>
+                            </div>
+                            <h2 style="font-size: 1.5rem; margin-bottom: 6px; color: var(--ink);">Assessment Score Summary</h2>
+                            <p style="font-size: 0.95rem; color: var(--ink-muted);">You scored <strong id="final-score-text" style="color: var(--clay-primary);">0 / 0 (0%)</strong> with instant AI verification and auto-checking.</p>
+                        </div>
+ 
+                        <h4 style="font-size: 1.05rem; margin-bottom: 16px; border-bottom: 1px solid var(--clay-bg-alt); padding-bottom: 8px;">Detailed Review & AI Explanations</h4>
+                        
+                        <div id="review-list-container"></div>
+ 
+                        <div style="margin-top: 30px; display: flex; gap: 12px;">
+                            <button type="button" id="restart-quiz-btn" class="btn-primary" style="flex: 1; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i> Retake Session
+                            </button>
+                            <button type="button" id="save-results-btn" class="btn-secondary" style="flex: 1; text-align: center; background: var(--clay-bg); border: 1px solid var(--clay-bg-alt); font-weight: 600; color: var(--ink); padding: 12px; border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                <i data-lucide="bookmark" style="width: 16px; height: 16px;"></i> Save Results to Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+ 
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+ 
+    <script src="{% static 'core/script/studyNow.js' %}"></script>
+</body>
+</html>

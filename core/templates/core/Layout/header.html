@@ -1,0 +1,393 @@
+
+<!-- Layout/header.html -->
+<!-- Layout/header.html -->
+<header class="dashboard-header">
+    <div class="header-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search courses, notes, or AI tutor...">
+    </div>
+
+    <div class="header-actions">
+        <!-- Theme Toggle Switch -->
+        <button id="theme-toggle" class="header-icon-btn" title="Toggle Light/Dark Mode">
+            <i id="theme-icon" class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Notification Wrapper & Dropdown -->
+        <div class="notification-wrapper">
+            <button id="notification-btn" class="header-icon-btn" title="Notifications">
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-badge">6</span>
+            </button>
+
+            <div id="notification-dropdown" class="notification-dropdown-panel">
+                <div class="notification-header">
+                    <h4>Notifications</h4>
+                    <span class="mark-read">Mark all as read</span>
+                </div>
+                <ul class="notification-dropdown-list">
+                    <li>
+                        <div class="notif-icon-box text-study"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="notif-content">
+                            <p><strong>Study Reminder:</strong> Time to review your Physics flashcards.</p>
+                            <span>5 mins ago</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="notif-icon-box text-quiz"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div class="notif-content">
+                            <p><strong>Quiz Reminder:</strong> Calculus Chapter 3 quiz starts in 1 hour.</p>
+                            <span>25 mins ago</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="notif-icon-box text-motivation"><i class="fa-solid fa-fire"></i></div>
+                        <div class="notif-content">
+                            <p><strong>Daily Motivation:</strong> Consistency is key! Keep your streak burning.</p>
+                            <span>1 hour ago</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="notif-icon-box text-achievement"><i class="fa-solid fa-trophy"></i></div>
+                        <div class="notif-content">
+                            <p><strong>Achievement:</strong> You unlocked the 5-day streak badge!</p>
+                            <span>2 hours ago</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="notif-icon-box text-upload"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                        <div class="notif-content">
+                            <p><strong>File Upload:</strong> Your AI summary for Chemistry notes is ready.</p>
+                            <span>Yesterday</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="notif-icon-box text-announcement"><i class="fa-solid fa-bullhorn"></i></div>
+                        <div class="notif-content">
+                            <p><strong>Announcement:</strong> LearnHubWeb v2.0 update is now live!</p>
+                            <span>2 days ago</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="user-profile-dropdown">
+            <div class="user-avatar">
+                {% if request.user.first_name %}
+                    {{ request.user.first_name|slice:":1"|upper }}
+                {% elif request.user.username %}
+                    {{ request.user.username|slice:":1"|upper }}
+                {% else %}
+                    S
+                {% endif %}
+            </div>
+            <div class="user-meta">
+                <span class="user-name">
+                    {% if request.user.get_full_name %}
+                        {{ request.user.get_full_name }}
+                    {% elif request.user.first_name %}
+                        {{ request.user.first_name }}
+                    {% else %}
+                        {{ request.user.username|default:"Scholar" }}
+                    {% endif %}
+                </span>
+                <span class="user-role">Student</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<style>
+  .dashboard-header {
+    height: 80px;
+    background: var(--clay-surface);
+    border-bottom: 1px solid var(--clay-bg-alt);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--clay-bg);
+    border: 1px solid var(--clay-bg-alt);
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    width: 320px;
+  }
+
+  .header-search i {
+    color: var(--ink-soft);
+  }
+
+  .header-search input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--ink);
+    width: 100%;
+  }
+
+  .header-search input::placeholder {
+    color: var(--ink-soft);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header-icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-pill);
+    background: var(--clay-bg);
+    border: 1px solid var(--clay-bg-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    cursor: pointer;
+    position: relative;
+    transition: all var(--transition-fast);
+  }
+
+  .header-icon-btn:hover {
+    background: var(--clay-primary-soft);
+    color: var(--clay-primary-dark);
+    border-color: var(--clay-primary);
+  }
+
+  .notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #e55353;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: var(--radius-pill);
+  }
+
+  /* Notification Dropdown Panel Styles */
+  .notification-wrapper {
+    position: relative;
+  }
+
+  .notification-dropdown-panel {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 340px;
+    background: var(--clay-surface);
+    border: 1px solid var(--clay-bg-alt);
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 30px var(--shadow-dark-strong);
+    display: none;
+    flex-direction: column;
+    z-index: 1000;
+    animation: fadeInDropdown 0.2s ease;
+  }
+
+  .notification-dropdown-panel.show {
+    display: flex;
+  }
+
+  @keyframes fadeInDropdown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid var(--clay-bg-alt);
+  }
+
+  .notification-header h4 {
+    font-size: 0.95rem;
+  }
+
+  .mark-read {
+    font-size: 0.75rem;
+    color: var(--clay-primary-dark);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .notification-dropdown-list {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+
+  .notification-dropdown-list::-webkit-scrollbar {
+    width: 4px;
+  }
+  .notification-dropdown-list::-webkit-scrollbar-thumb {
+    background: var(--clay-bg-alt);
+    border-radius: var(--radius-pill);
+  }
+
+  .notification-dropdown-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--clay-bg-alt);
+    transition: background var(--transition-fast);
+  }
+
+  .notification-dropdown-list li:hover {
+    background: var(--clay-bg);
+  }
+
+  .notification-dropdown-list li:last-child {
+    border-bottom: none;
+  }
+
+  .notif-icon-box {
+    font-size: 1rem;
+    margin-top: 2px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  /* Color themes for notification sub-modules */
+  .text-study { background: rgba(54, 162, 235, 0.15); color: #36a2eb; }
+  .text-quiz { background: rgba(255, 159, 64, 0.15); color: #ff9f40; }
+  .text-motivation { background: rgba(229, 83, 83, 0.15); color: #e55353; }
+  .text-achievement { background: rgba(255, 206, 86, 0.15); color: #d4a300; }
+  .text-upload { background: rgba(75, 192, 192, 0.15); color: #4bc0c0; }
+  .text-announcement { background: rgba(153, 102, 255, 0.15); color: #9966ff; }
+
+  .notif-content p {
+    font-size: 0.82rem;
+    color: var(--ink);
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+
+  .notif-content span {
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+
+  .user-profile-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 10px;
+    border-left: 1px solid var(--clay-bg-alt);
+  }
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    background: var(--clay-primary);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .user-meta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .user-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .user-role {
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-header {
+      padding: 0 20px;
+    }
+    .header-search {
+      display: none;
+    }
+    .notification-dropdown-panel {
+      right: -40px;
+      width: 280px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Theme Toggle Functionality
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const htmlElement = document.documentElement;
+
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      htmlElement.setAttribute("data-theme", "dark");
+      themeIcon.className = "fa-solid fa-sun";
+    } else {
+      htmlElement.removeAttribute("data-theme");
+      themeIcon.className = "fa-solid fa-moon";
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      if (htmlElement.getAttribute("data-theme") === "dark") {
+        htmlElement.removeAttribute("data-theme");
+        localStorage.setItem("theme", "light");
+        themeIcon.className = "fa-solid fa-moon";
+      } else {
+        htmlElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("theme", "dark");
+        themeIcon.className = "fa-solid fa-sun";
+      }
+    });
+
+    // Notification Dropdown Toggle Functionality
+    const notifBtn = document.getElementById("notification-btn");
+    const notifDropdown = document.getElementById("notification-dropdown");
+
+    notifBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      notifDropdown.classList.toggle("show");
+    });
+
+    // Close notification dropdown when clicking outside
+    document.addEventListener("click", (event) => {
+      if (!notifDropdown.contains(event.target) && !notifBtn.contains(event.target)) {
+        notifDropdown.classList.remove("show");
+      }
+    });
+  });
+</script>
+

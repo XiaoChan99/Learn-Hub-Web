@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamification Hub | Study Streak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="{% static 'core/styles/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/styles/achievements.css' %}">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        {% include 'core/Layout/sidebar.html' %}
+
+        <div class="dashboard-main-wrapper">
+            {% include 'core/Layout/header.html' %}
+
+            <main class="dashboard-content">
+                <section class="welcome-panel clay-raised skeleton-target skeleton" style="margin-bottom: 24px;">
+                    <div class="welcome-text">
+                        <span class="eyebrow">Gamification Hub</span>
+                        <h2>Study Streak Tracker <i data-lucide="flame" style="color: #e55353;"></i></h2>
+                        <p>Maintain your active study streak by taking quiz sessions and reviewing material daily!</p>
+                    </div>
+                </section>
+
+                <div class="clay-raised widget-box skeleton-target skeleton" style="margin-bottom: 24px;">
+                    <div class="box-header">
+                        <h3><i data-lucide="flame" style="color: #e55353;"></i> Active Streak Record</h3>
+                        <span class="score-green" style="font-size: 1.3rem; font-weight: 700;">{{ study_streak }} Sessions Completed</span>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-bottom: 20px;">Keep taking exam and study sessions to build up continuous streak multipliers!</p>
+                    
+                    <div class="streak-days-row">
+                        <div class="streak-day active"><span>Mon</span><i data-lucide="check"></i></div>
+                        <div class="streak-day active"><span>Tue</span><i data-lucide="check"></i></div>
+                        <div class="streak-day active"><span>Wed</span><i data-lucide="check"></i></div>
+                        <div class="streak-day active"><span>Thu</span><i data-lucide="check"></i></div>
+                        <div class="streak-day active"><span>Fri</span><i data-lucide="check"></i></div>
+                        <div class="streak-day"><span>Sat</span><i data-lucide="flame"></i></div>
+                        <div class="streak-day"><span>Sun</span><i data-lucide="flame"></i></div>
+                    </div>
+                </div>
+            </main>
+
+            {% include 'core/Layout/footer.html' %}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            setTimeout(function() {
+                document.querySelectorAll('.skeleton-target').forEach(el => el.classList.remove('skeleton'));
+            }, 300);
+        });
+    </script>
+</body>
+</html>
